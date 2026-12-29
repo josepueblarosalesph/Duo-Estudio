@@ -1,273 +1,390 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>WLStudio · Las Majadas — DUO Estudio</title>
-    <meta name="description" content="Sistemas a medida, imagen corporativa, automatizaciones, foto y video. Tu socio creativo y técnico en un solo lugar.">
-    <meta property="og:title" content="DUO Estudio">
-    <meta property="og:description" content="Sistemas, imagen corporativa, automatizaciones, foto y video. Construido con velocidad y precisión.">
-    <meta name="theme-color" content="#0a0a0a">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="preload" as="style" href="/build/assets/app-DNnkWMhm.css" /><link rel="modulepreload" as="script" href="/build/assets/app-BIoeSZfb.js" /><link rel="stylesheet" href="/build/assets/app-DNnkWMhm.css" data-navigate-track="reload" /><script type="module" src="/build/assets/app-BIoeSZfb.js" data-navigate-track="reload"></script>    <style>
-    :root.dark {
-        color-scheme: dark;
-    }
-</style>
-<script>
-    window.Flux = {
-        applyAppearance (appearance) {
-            let applyDark = () => document.documentElement.classList.add('dark')
-            let applyLight = () => document.documentElement.classList.remove('dark')
-
-            if (appearance === 'system') {
-                let media = window.matchMedia('(prefers-color-scheme: dark)')
-
-                window.localStorage.removeItem('flux.appearance')
-
-                media.matches ? applyDark() : applyLight()
-            } else if (appearance === 'dark') {
-                window.localStorage.setItem('flux.appearance', 'dark')
-
-                applyDark()
-            } else if (appearance === 'light') {
-                window.localStorage.setItem('flux.appearance', 'light')
-
-                applyLight()
+    <meta name="description" content="Estudio creativo y digital en Chile. Diseñamos sitios web, desarrollamos sistemas a medida y creamos identidades de marca, fotografía y video.">
+    <meta property="og:title" content="WLStudio · Las Majadas — DUO Estudio">
+    <meta property="og:description" content="Diseño, tecnología e imagen desde Chile. Conoce los proyectos de DUO Estudio.">
+    <meta name="theme-color" content="#f6f4ef">
+    <script>
+        // Decide before the first paint so the opening animation starts on frame one.
+        (() => {
+            const root = document.documentElement;
+            const system = matchMedia('(prefers-reduced-motion: reduce)');
+            const url = new URL(location.href);
+            let choice;
+            try { choice = sessionStorage.getItem('duo.motion'); } catch {}
+            if (url.searchParams.get('movimiento') === 'completo') {
+                choice = 'full';
+                url.searchParams.delete('movimiento');
+                history.replaceState(history.state, '', url);
+                try { sessionStorage.setItem('duo.motion', choice); } catch {}
             }
-        }
-    }
-
-    window.Flux.applyAppearance(window.localStorage.getItem('flux.appearance') || 'system')
-</script>
-</head>
+            if (choice) root.dataset.motionChoice = choice;
+            root.dataset.motion = choice || (system.matches ? 'reduced' : 'full');
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/duo.svg">
+    <link rel="preload" as="font" href="/build/assets/barlow-condensed-latin-700-normal-BiX1y-Li.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="/build/assets/instrument-sans-latin-wght-normal-C3if3YWj.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="style" href="/build/assets/app-OE40Whnz.css" /><link rel="modulepreload" as="script" href="/build/assets/app-CMkfFapG.js" /><link rel="stylesheet" href="/build/assets/app-OE40Whnz.css" data-navigate-track="reload" /><script type="module" src="/build/assets/app-CMkfFapG.js" data-navigate-track="reload"></script></head>
 <body>
     <div class="project-page">
-        <header class="project-nav">
-            <a href="" aria-label="Volver al inicio"><img
-    src="/logo-duo-light.png"
-    alt="DUO Estudio"
-    class="duo-logo nav-logo"
-    width="808"
-    height="415"
->
-</a>
-            <a href="#trabajo" class="project-back"><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
-</svg>
-
-         Volver a proyectos</a>
+        <header class="project-nav container">
+            <div class="brand">
+                <a href="/" aria-label="DUO Estudio, inicio"><span class="nav-wordmark">dúo<span>®</span></span></a>
+                <button type="button" class="motion-toggle" data-motion-toggle role="switch" aria-checked="false" aria-label="Movimiento" hidden>
+    <span class="motion-track" aria-hidden="true"></span>
+    <span>Movimiento</span>
+</button>
+            </div>
+            <a href="/#trabajo" class="project-link">Volver a proyectos</a>
         </header>
 
         <main>
             <section class="project-hero container">
-                <p class="eyebrow">Fotografía · 2024</p>
+                <div class="project-meta">
+                    <p>Fotografía</p>
+                                            <time datetime="2024">2024</time>
+                                                        </div>
                 <h1>WLStudio · Las Majadas</h1>
                 <div class="project-summary">
-                    <p>Registro documental de una jornada de bienestar, combinando arquitectura, naturaleza y experiencias compartidas.</p>
-                    <div><span>Fotografía</span><span>Eventos</span><span>Lifestyle</span></div>
+                    <div>
+                                                <p>Registro documental de una jornada de bienestar, combinando arquitectura, naturaleza y experiencias compartidas.</p>
+                    </div>
+                    <ul aria-label="Servicios">
+                                                    <li>Fotografía</li>
+                                                    <li>Eventos</li>
+                                                    <li>Lifestyle</li>
+                                            </ul>
                 </div>
             </section>
 
-            <section class="imported-project-gallery  container" aria-label="Galería completa de WLStudio · Las Majadas">
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="0" tabindex="0" role="button" aria-label="Abrir imagen 1 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-4.webp" alt="WLStudio · Las Majadas — imagen 1" loading="eager" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="1" tabindex="0" role="button" aria-label="Abrir imagen 2 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-7.webp" alt="WLStudio · Las Majadas — imagen 2" loading="eager" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="2" tabindex="0" role="button" aria-label="Abrir imagen 3 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-8.webp" alt="WLStudio · Las Majadas — imagen 3" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="3" tabindex="0" role="button" aria-label="Abrir imagen 4 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-10.webp" alt="WLStudio · Las Majadas — imagen 4" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="4" tabindex="0" role="button" aria-label="Abrir imagen 5 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-16.webp" alt="WLStudio · Las Majadas — imagen 5" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="5" tabindex="0" role="button" aria-label="Abrir imagen 6 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-20.webp" alt="WLStudio · Las Majadas — imagen 6" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="6" tabindex="0" role="button" aria-label="Abrir imagen 7 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-21.webp" alt="WLStudio · Las Majadas — imagen 7" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="7" tabindex="0" role="button" aria-label="Abrir imagen 8 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-29.webp" alt="WLStudio · Las Majadas — imagen 8" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="8" tabindex="0" role="button" aria-label="Abrir imagen 9 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-56.webp" alt="WLStudio · Las Majadas — imagen 9" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="9" tabindex="0" role="button" aria-label="Abrir imagen 10 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-62.webp" alt="WLStudio · Las Majadas — imagen 10" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="10" tabindex="0" role="button" aria-label="Abrir imagen 11 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-67.webp" alt="WLStudio · Las Majadas — imagen 11" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="11" tabindex="0" role="button" aria-label="Abrir imagen 12 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-69.webp" alt="WLStudio · Las Majadas — imagen 12" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="12" tabindex="0" role="button" aria-label="Abrir imagen 13 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-85.webp" alt="WLStudio · Las Majadas — imagen 13" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="13" tabindex="0" role="button" aria-label="Abrir imagen 14 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-86.webp" alt="WLStudio · Las Majadas — imagen 14" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="14" tabindex="0" role="button" aria-label="Abrir imagen 15 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-89.webp" alt="WLStudio · Las Majadas — imagen 15" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="15" tabindex="0" role="button" aria-label="Abrir imagen 16 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-91.webp" alt="WLStudio · Las Majadas — imagen 16" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="16" tabindex="0" role="button" aria-label="Abrir imagen 17 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-103.webp" alt="WLStudio · Las Majadas — imagen 17" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="17" tabindex="0" role="button" aria-label="Abrir imagen 18 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-105.webp" alt="WLStudio · Las Majadas — imagen 18" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="18" tabindex="0" role="button" aria-label="Abrir imagen 19 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-113.webp" alt="WLStudio · Las Majadas — imagen 19" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="19" tabindex="0" role="button" aria-label="Abrir imagen 20 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-115.webp" alt="WLStudio · Las Majadas — imagen 20" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="20" tabindex="0" role="button" aria-label="Abrir imagen 21 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-126.webp" alt="WLStudio · Las Majadas — imagen 21" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="21" tabindex="0" role="button" aria-label="Abrir imagen 22 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-131.webp" alt="WLStudio · Las Majadas — imagen 22" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="22" tabindex="0" role="button" aria-label="Abrir imagen 23 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-133.webp" alt="WLStudio · Las Majadas — imagen 23" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="23" tabindex="0" role="button" aria-label="Abrir imagen 24 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-175.webp" alt="WLStudio · Las Majadas — imagen 24" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="24" tabindex="0" role="button" aria-label="Abrir imagen 25 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-176.webp" alt="WLStudio · Las Majadas — imagen 25" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="25" tabindex="0" role="button" aria-label="Abrir imagen 26 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-186.webp" alt="WLStudio · Las Majadas — imagen 26" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="26" tabindex="0" role="button" aria-label="Abrir imagen 27 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-187.webp" alt="WLStudio · Las Majadas — imagen 27" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="27" tabindex="0" role="button" aria-label="Abrir imagen 28 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-197.webp" alt="WLStudio · Las Majadas — imagen 28" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="28" tabindex="0" role="button" aria-label="Abrir imagen 29 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-216.webp" alt="WLStudio · Las Majadas — imagen 29" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="29" tabindex="0" role="button" aria-label="Abrir imagen 30 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-222.webp" alt="WLStudio · Las Majadas — imagen 30" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="30" tabindex="0" role="button" aria-label="Abrir imagen 31 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-223.webp" alt="WLStudio · Las Majadas — imagen 31" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="31" tabindex="0" role="button" aria-label="Abrir imagen 32 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-228.webp" alt="WLStudio · Las Majadas — imagen 32" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="32" tabindex="0" role="button" aria-label="Abrir imagen 33 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-239.webp" alt="WLStudio · Las Majadas — imagen 33" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="33" tabindex="0" role="button" aria-label="Abrir imagen 34 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-243.webp" alt="WLStudio · Las Majadas — imagen 34" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="34" tabindex="0" role="button" aria-label="Abrir imagen 35 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-244.webp" alt="WLStudio · Las Majadas — imagen 35" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="35" tabindex="0" role="button" aria-label="Abrir imagen 36 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-246.webp" alt="WLStudio · Las Majadas — imagen 36" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="36" tabindex="0" role="button" aria-label="Abrir imagen 37 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-257.webp" alt="WLStudio · Las Majadas — imagen 37" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="37" tabindex="0" role="button" aria-label="Abrir imagen 38 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-262.webp" alt="WLStudio · Las Majadas — imagen 38" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="38" tabindex="0" role="button" aria-label="Abrir imagen 39 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-274.webp" alt="WLStudio · Las Majadas — imagen 39" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="39" tabindex="0" role="button" aria-label="Abrir imagen 40 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-276.webp" alt="WLStudio · Las Majadas — imagen 40" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="40" tabindex="0" role="button" aria-label="Abrir imagen 41 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-287.webp" alt="WLStudio · Las Majadas — imagen 41" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="41" tabindex="0" role="button" aria-label="Abrir imagen 42 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-292.webp" alt="WLStudio · Las Majadas — imagen 42" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="42" tabindex="0" role="button" aria-label="Abrir imagen 43 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-296.webp" alt="WLStudio · Las Majadas — imagen 43" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="43" tabindex="0" role="button" aria-label="Abrir imagen 44 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-299.webp" alt="WLStudio · Las Majadas — imagen 44" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="44" tabindex="0" role="button" aria-label="Abrir imagen 45 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-313.webp" alt="WLStudio · Las Majadas — imagen 45" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="45" tabindex="0" role="button" aria-label="Abrir imagen 46 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-319.webp" alt="WLStudio · Las Majadas — imagen 46" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="46" tabindex="0" role="button" aria-label="Abrir imagen 47 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-326.webp" alt="WLStudio · Las Majadas — imagen 47" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="47" tabindex="0" role="button" aria-label="Abrir imagen 48 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-335.webp" alt="WLStudio · Las Majadas — imagen 48" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="48" tabindex="0" role="button" aria-label="Abrir imagen 49 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-337.webp" alt="WLStudio · Las Majadas — imagen 49" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="49" tabindex="0" role="button" aria-label="Abrir imagen 50 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-340.webp" alt="WLStudio · Las Majadas — imagen 50" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="50" tabindex="0" role="button" aria-label="Abrir imagen 51 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-343.webp" alt="WLStudio · Las Majadas — imagen 51" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="51" tabindex="0" role="button" aria-label="Abrir imagen 52 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-344.webp" alt="WLStudio · Las Majadas — imagen 52" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="52" tabindex="0" role="button" aria-label="Abrir imagen 53 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-346.webp" alt="WLStudio · Las Majadas — imagen 53" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="53" tabindex="0" role="button" aria-label="Abrir imagen 54 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-349.webp" alt="WLStudio · Las Majadas — imagen 54" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="54" tabindex="0" role="button" aria-label="Abrir imagen 55 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-351.webp" alt="WLStudio · Las Majadas — imagen 55" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="55" tabindex="0" role="button" aria-label="Abrir imagen 56 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-356.webp" alt="WLStudio · Las Majadas — imagen 56" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="56" tabindex="0" role="button" aria-label="Abrir imagen 57 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-361.webp" alt="WLStudio · Las Majadas — imagen 57" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="57" tabindex="0" role="button" aria-label="Abrir imagen 58 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-366.webp" alt="WLStudio · Las Majadas — imagen 58" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="58" tabindex="0" role="button" aria-label="Abrir imagen 59 de WLStudio · Las Majadas" >
-                                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-367.webp" alt="WLStudio · Las Majadas — imagen 59" loading="lazy" decoding="async">
-                                            </figure>
-                            </section>
+            <section class="imported-project-gallery container is-photography" aria-label="Galería de WLStudio · Las Majadas">
+                                                                                                        <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-4.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 1" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-4.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 1"
+                                 loading="eager" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-7.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 2" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-7.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 2"
+                                 loading="eager" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-8.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 3" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-8.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 3"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-10.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 4" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-10.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 4"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-16.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 5" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-16.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 5"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-20.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 6" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-20.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 6"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-21.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 7" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-21.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 7"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-29.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 8" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-29.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 8"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-56.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 9" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-56.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 9"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-62.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 10" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-62.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 10"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-67.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 11" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-67.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 11"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-69.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 12" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-69.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 12"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-85.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 13" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-85.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 13"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-86.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 14" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-86.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 14"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-89.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 15" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-89.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 15"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-91.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 16" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-91.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 16"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-103.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 17" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-103.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 17"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-105.webp" class="project-shot reveal" style="--ratio: 1.4992679355783"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 18" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-105.webp" width="1024" height="683" alt="WLStudio · Las Majadas — imagen 18"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-113.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 19" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-113.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 19"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-115.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 20" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-115.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 20"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-126.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 21" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-126.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 21"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-131.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 22" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-131.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 22"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-133.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 23" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-133.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 23"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-175.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 24" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-175.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 24"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-176.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 25" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-176.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 25"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-186.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 26" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-186.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 26"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-187.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 27" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-187.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 27"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-197.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 28" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-197.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 28"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-216.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 29" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-216.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 29"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-222.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 30" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-222.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 30"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-223.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 31" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-223.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 31"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-228.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 32" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-228.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 32"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-239.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 33" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-239.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 33"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-243.webp" class="project-shot reveal" style="--ratio: 1.4992679355783"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 34" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-243.webp" width="1024" height="683" alt="WLStudio · Las Majadas — imagen 34"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-244.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 35" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-244.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 35"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-246.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 36" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-246.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 36"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-257.webp" class="project-shot reveal" style="--ratio: 1.4992679355783"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 37" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-257.webp" width="1024" height="683" alt="WLStudio · Las Majadas — imagen 37"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-262.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 38" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-262.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 38"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-274.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 39" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-274.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 39"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-276.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 40" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-276.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 40"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-287.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 41" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-287.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 41"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-292.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 42" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-292.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 42"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-296.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 43" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-296.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 43"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-299.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 44" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-299.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 44"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-313.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 45" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-313.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 45"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-319.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 46" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-319.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 46"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-326.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 47" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-326.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 47"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-335.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 48" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-335.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 48"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-337.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 49" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-337.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 49"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-340.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 50" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-340.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 50"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-343.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 51" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-343.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 51"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-344.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 52" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-344.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 52"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-346.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 53" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-346.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 53"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-349.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 54" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-349.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 54"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-351.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 55" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-351.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 55"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-356.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 56" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-356.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 56"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-361.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 57" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-361.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 57"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-366.webp" class="project-shot reveal" style="--ratio: 1.4992679355783"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 58" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-366.webp" width="1024" height="683" alt="WLStudio · Las Majadas — imagen 58"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-367.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar WLStudio · Las Majadas — imagen 59" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-367.webp" width="683" height="1024" alt="WLStudio · Las Majadas — imagen 59"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                </section>
 
-            <div class="gallery-lightbox" data-gallery-lightbox hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor de galería">
-                <button type="button" class="gallery-lightbox__close" data-gallery-close aria-label="Cerrar galería">×</button>
-                <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--prev" data-gallery-prev aria-label="Imagen anterior">‹</button>
-                <div class="gallery-lightbox__stage"><img src="" alt=""></div>
-                <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--next" data-gallery-next aria-label="Imagen siguiente">›</button>
-                <span class="gallery-lightbox__counter" data-gallery-counter aria-live="polite"></span>
-            </div>
-
-            <section class="project-next container">
-                <p class="eyebrow">¿Tienes un proyecto en mente?</p>
-                <h2>Construyamos algo que destaque.</h2>
-                <a href="#contacto" class="project-link">Hablemos <svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-        </a>
-            </section>
+                            <dialog class="gallery-lightbox" data-gallery-lightbox aria-label="Imágenes de WLStudio · Las Majadas">
+                    <div class="gallery-lightbox__bar">
+                        <span aria-hidden="true">WLStudio · Las Majadas</span>
+                        <button type="button" data-gallery-close autofocus>Cerrar</button>
+                    </div>
+                    <div class="gallery-lightbox__stage" data-gallery-stage></div>
+                    <div class="gallery-lightbox__bar">
+                                                    <button type="button" data-gallery-prev>Anterior</button>
+                            <span data-gallery-counter aria-live="polite" aria-atomic="true"></span>
+                            <button type="button" data-gallery-next>Siguiente</button>
+                                            </div>
+                </dialog>
+                        <footer class="project-footer container">
+                <a class="project-successor reveal" href="/proyectos/open-lab">
+                    <span>Siguiente proyecto</span>
+                    <strong>Open Lab</strong>
+                </a>
+                <div class="project-inquiry">
+                    <div>
+                        <p>¿Tienes un proyecto en mente?</p>
+                        <h2>Construyamos algo que destaque.</h2>
+                    </div>
+                    <a href="/#contacto" class="project-link">Hablemos</a>
+                </div>
+            </footer>
         </main>
     </div>
     </body>

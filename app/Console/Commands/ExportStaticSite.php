@@ -19,7 +19,6 @@ class ExportStaticSite extends Command
         $routes = collect(config('portfolio.projects'))
             ->keys()
             ->mapWithKeys(fn (string $slug) => ["/proyectos/{$slug}" => "proyectos/{$slug}/index.html"])
-            ->prepend('proyectos/coldtech/index.html', '/proyectos/coldtech')
             ->prepend('index.html', '/');
 
         foreach ($routes as $uri => $destination) {

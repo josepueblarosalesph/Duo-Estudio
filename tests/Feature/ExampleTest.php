@@ -15,7 +15,7 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('Soluciones');
+        $response->assertSee('Dos miradas.');
         $response->assertSee('DUO Estudio');
     }
 }

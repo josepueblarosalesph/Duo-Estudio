@@ -1,103 +1,93 @@
 import './bootstrap';
+import { initProjectGallery } from './gallery';
+import { initHome } from './home';
+import { ease, initMotion } from './motion';
 
-const reveal = () => {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-            }
+function reveal(reduced, signal) {
+    if (!Element.prototype.animate || !('IntersectionObserver' in window)) return;
+
+    const elements = [...document.querySelectorAll('.reveal')];
+    const playing = new Map();
+    function stop(element) {
+        playing.get(element)?.forEach(animation => animation.cancel());
+        playing.delete(element);
+    }
+    function show(element, instant = false) {
+        if (!element.classList.contains('is-waiting')) return;
+        element.classList.remove('is-waiting');
+        if (instant) return;
+
+        const media = element.querySelector('.work-card__media');
+        const index = [...element.parentElement.children].indexOf(element);
+        const paired = element.matches('.featured');
+        const delay = element.matches('.process-card') ? index * 85 : media && !paired ? (index % 2) * 135 : 0;
+        const animate = (target, frames, duration) => target.animate(frames, {
+            duration, delay, easing: ease, fill: 'backwards',
         });
-    }, { threshold: 0.14 });
+        const fadeOnly = reduced.matches || element.matches('.contact .display-title, .is-index .work-card');
+        const entry = fadeOnly
+            ? animate(element, [{ opacity: .12 }, { opacity: 1 }], 950)
+            : animate(element, [{ opacity: 0, translate: '0 3rem' }, { opacity: 1, translate: '0 0' }], 1200);
+        const animations = [entry];
+        if (media && !fadeOnly) {
+            animations.push(animate(media, [
+                { clipPath: paired ? 'inset(0% 47% 0% 47%)' : 'inset(0% 7% 87% 7%)' },
+                { clipPath: 'inset(0% 0% 0% 0%)' },
+            ], 1400));
+        }
+        playing.set(element, animations);
+        animations.at(-1).onfinish = () => playing.delete(element);
+    }
 
-    document.querySelectorAll('.reveal:not(.is-visible)').forEach((element) => observer.observe(element));
-};
-
-const initMobileMenu = () => {
-    const toggle = document.querySelector('[data-menu-toggle]');
-    const menu = document.querySelector('[data-mobile-menu]');
-
-    if (!toggle || !menu || toggle.dataset.menuReady) return;
-    toggle.dataset.menuReady = 'true';
-
-    const setOpen = (open) => {
-        menu.classList.toggle('is-open', open);
-        menu.setAttribute('aria-hidden', String(!open));
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-        toggle.querySelectorAll('span').forEach((line) => line.classList.toggle('open', open));
-    };
-
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
-};
-
-const initProjectGallery = () => {
-    const gallery = document.querySelector('.imported-project-gallery');
-    const lightbox = document.querySelector('[data-gallery-lightbox]');
-
-    if (!gallery || !lightbox || gallery.dataset.lightboxReady) return;
-    gallery.dataset.lightboxReady = 'true';
-
-    const items = [...gallery.querySelectorAll('[data-gallery-item]')];
-    const image = lightbox.querySelector('.gallery-lightbox__stage img');
-    const counter = lightbox.querySelector('[data-gallery-counter]');
-    let current = 0;
-    let lastFocus = null;
-
-    const render = () => {
-        const source = items[current].querySelector('img');
-        image.src = source.currentSrc || source.src;
-        image.alt = source.alt;
-        counter.textContent = `${current + 1} / ${items.length}`;
-        const nextSource = items[(current + 1) % items.length]?.querySelector('img');
-        if (nextSource) new Image().src = nextSource.currentSrc || nextSource.src;
-    };
-
-    const open = (index, trigger) => {
-        current = index;
-        lastFocus = trigger;
-        render();
-        lightbox.hidden = false;
-        lightbox.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('lightbox-open');
-        lightbox.querySelector('[data-gallery-close]').focus();
-    };
-
-    const close = () => {
-        lightbox.hidden = true;
-        lightbox.setAttribute('aria-hidden', 'true');
-        image.src = '';
-        document.body.classList.remove('lightbox-open');
-        lastFocus?.focus();
-    };
-
-    const move = (step) => {
-        current = (current + step + items.length) % items.length;
-        render();
-    };
-
-    items.forEach((item, index) => {
-        item.addEventListener('click', () => open(index, item));
-        item.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                open(index, item);
+    // Wait until a meaningful slice is visible. Rearm only below the viewport
+    // so scrolling back up never blanks the content the visitor just read.
+    const threshold = .1;
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            const element = entry.target;
+            if (entry.intersectionRatio >= threshold || entry.boundingClientRect.top < 0) {
+                show(element, !entry.isIntersecting);
+            } else if (!entry.isIntersecting && !element.matches(':focus-within')) {
+                stop(element);
+                element.classList.add('is-waiting');
             }
-        });
-    });
+        }
+    }, { threshold: [0, threshold] });
 
-    lightbox.querySelector('[data-gallery-close]').addEventListener('click', close);
-    lightbox.querySelector('[data-gallery-prev]').addEventListener('click', () => move(-1));
-    lightbox.querySelector('[data-gallery-next]').addEventListener('click', () => move(1));
-    lightbox.addEventListener('click', (event) => { if (event.target === lightbox) close(); });
-    document.addEventListener('keydown', (event) => {
-        if (lightbox.hidden) return;
-        if (event.key === 'Escape') close();
-        if (event.key === 'ArrowLeft') move(-1);
-        if (event.key === 'ArrowRight') move(1);
-    });
-};
+    for (const element of elements) {
+        element.classList.add('is-waiting');
+        observer.observe(element);
+    }
+    document.addEventListener('focusin', event => {
+        const target = event.target.closest('.reveal');
+        if (!target) return;
+        stop(target);
+        show(target, true);
+    }, { signal });
+    reduced.addEventListener('change', () => playing.forEach((_, element) => stop(element)), { signal });
+    signal.addEventListener('abort', () => {
+        observer.disconnect();
+        playing.forEach((_, element) => stop(element));
+        elements.forEach(element => element.classList.remove('is-waiting'));
+    }, { once: true });
+}
 
-document.addEventListener('DOMContentLoaded', () => { reveal(); initMobileMenu(); initProjectGallery(); });
-document.addEventListener('livewire:navigated', () => { reveal(); initMobileMenu(); initProjectGallery(); });
+let currentPage;
+let controller;
+function initPage() {
+    const page = document.querySelector('.site-shell, .project-page') || document.body;
+    if (page === currentPage) return;
+    controller?.abort();
+    controller = new AbortController();
+    currentPage = page;
+    const { signal } = controller;
+    const reduced = initMotion(signal);
+    reveal(reduced, signal);
+    initProjectGallery(reduced);
+    const hero = document.querySelector('[data-hero]');
+    if (hero) initHome(hero, reduced, signal);
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPage, { once: true });
+else initPage();
+document.addEventListener('livewire:navigated', initPage);

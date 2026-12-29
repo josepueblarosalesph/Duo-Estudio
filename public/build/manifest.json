@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-DNnkWMhm.css",
+    "file": "assets/app-OE40Whnz.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -8,8 +8,20 @@
       "app.css"
     ]
   },
+  "resources/fonts/barlow-condensed-latin-700-normal.woff2": {
+    "file": "assets/barlow-condensed-latin-700-normal-BiX1y-Li.woff2",
+    "src": "resources/fonts/barlow-condensed-latin-700-normal.woff2"
+  },
+  "resources/fonts/instrument-sans-latin-wght-normal.woff2": {
+    "file": "assets/instrument-sans-latin-wght-normal-C3if3YWj.woff2",
+    "src": "resources/fonts/instrument-sans-latin-wght-normal.woff2"
+  },
+  "resources/fonts/syne-latin-wght-normal.woff2": {
+    "file": "assets/syne-latin-wght-normal-DYyohpJp.woff2",
+    "src": "resources/fonts/syne-latin-wght-normal.woff2"
+  },
   "resources/js/app.js": {
-    "file": "assets/app-BIoeSZfb.js",
+    "file": "assets/app-CMkfFapG.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

@@ -1,117 +1,132 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Coldtech — Caso de estudio | DUO Estudio</title>
-    <meta name="description" content="Sistemas a medida, imagen corporativa, automatizaciones, foto y video. Tu socio creativo y técnico en un solo lugar.">
-    <meta property="og:title" content="DUO Estudio">
-    <meta property="og:description" content="Sistemas, imagen corporativa, automatizaciones, foto y video. Construido con velocidad y precisión.">
-    <meta name="theme-color" content="#0a0a0a">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="preload" as="style" href="/build/assets/app-DNnkWMhm.css" /><link rel="modulepreload" as="script" href="/build/assets/app-BIoeSZfb.js" /><link rel="stylesheet" href="/build/assets/app-DNnkWMhm.css" data-navigate-track="reload" /><script type="module" src="/build/assets/app-BIoeSZfb.js" data-navigate-track="reload"></script>    <style>
-    :root.dark {
-        color-scheme: dark;
-    }
-</style>
-<script>
-    window.Flux = {
-        applyAppearance (appearance) {
-            let applyDark = () => document.documentElement.classList.add('dark')
-            let applyLight = () => document.documentElement.classList.remove('dark')
-
-            if (appearance === 'system') {
-                let media = window.matchMedia('(prefers-color-scheme: dark)')
-
-                window.localStorage.removeItem('flux.appearance')
-
-                media.matches ? applyDark() : applyLight()
-            } else if (appearance === 'dark') {
-                window.localStorage.setItem('flux.appearance', 'dark')
-
-                applyDark()
-            } else if (appearance === 'light') {
-                window.localStorage.setItem('flux.appearance', 'light')
-
-                applyLight()
+    <meta name="description" content="Estudio creativo y digital en Chile. Diseñamos sitios web, desarrollamos sistemas a medida y creamos identidades de marca, fotografía y video.">
+    <meta property="og:title" content="Coldtech — Caso de estudio | DUO Estudio">
+    <meta property="og:description" content="Diseño, tecnología e imagen desde Chile. Conoce los proyectos de DUO Estudio.">
+    <meta name="theme-color" content="#f6f4ef">
+    <script>
+        // Decide before the first paint so the opening animation starts on frame one.
+        (() => {
+            const root = document.documentElement;
+            const system = matchMedia('(prefers-reduced-motion: reduce)');
+            const url = new URL(location.href);
+            let choice;
+            try { choice = sessionStorage.getItem('duo.motion'); } catch {}
+            if (url.searchParams.get('movimiento') === 'completo') {
+                choice = 'full';
+                url.searchParams.delete('movimiento');
+                history.replaceState(history.state, '', url);
+                try { sessionStorage.setItem('duo.motion', choice); } catch {}
             }
-        }
-    }
-
-    window.Flux.applyAppearance(window.localStorage.getItem('flux.appearance') || 'system')
-</script>
-</head>
+            if (choice) root.dataset.motionChoice = choice;
+            root.dataset.motion = choice || (system.matches ? 'reduced' : 'full');
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/duo.svg">
+    <link rel="preload" as="font" href="/build/assets/barlow-condensed-latin-700-normal-BiX1y-Li.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="/build/assets/instrument-sans-latin-wght-normal-C3if3YWj.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="style" href="/build/assets/app-OE40Whnz.css" /><link rel="modulepreload" as="script" href="/build/assets/app-CMkfFapG.js" /><link rel="stylesheet" href="/build/assets/app-OE40Whnz.css" data-navigate-track="reload" /><script type="module" src="/build/assets/app-CMkfFapG.js" data-navigate-track="reload"></script></head>
 <body>
     <div class="project-page">
-        <header class="project-nav">
-            <a href="" aria-label="Volver al inicio"><img
-    src="/logo-duo-light.png"
-    alt="DUO Estudio"
-    class="duo-logo nav-logo"
-    width="808"
-    height="415"
->
-</a>
-            <a href="#trabajo" class="project-back"><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
-</svg>
-
-         Volver a proyectos</a>
+        <header class="project-nav container">
+            <div class="brand">
+                <a href="/" aria-label="DUO Estudio, inicio"><span class="nav-wordmark">dúo<span>®</span></span></a>
+                <button type="button" class="motion-toggle" data-motion-toggle role="switch" aria-checked="false" aria-label="Movimiento" hidden>
+    <span class="motion-track" aria-hidden="true"></span>
+    <span>Movimiento</span>
+</button>
+            </div>
+            <a href="/#trabajo" class="project-link">Volver a proyectos</a>
         </header>
 
         <main>
             <section class="project-hero container">
-                <p class="eyebrow">Branding · Coldtech · 2024</p>
-                <h1>Una identidad renovada para más de 30 años de experiencia.</h1>
+                <div class="project-meta">
+                    <p>Identidad visual</p>
+                                            <time datetime="2024">2024</time>
+                                                        </div>
+                <h1>Coldtech</h1>
                 <div class="project-summary">
-                    <p>Rediseñamos el universo visual de Coldtech para proyectar su trayectoria en refrigeración industrial con una marca más clara, moderna y consistente.</p>
-                    <div><span>Identidad visual</span><span>Manual de marca</span><span>Aplicaciones</span><span>Dirección de arte</span></div>
+                    <div>
+                                                    <h2>Una identidad renovada para más de 30 años de experiencia.</h2>
+                                                <p>Rediseñamos el universo visual de Coldtech para proyectar su trayectoria en refrigeración industrial con una marca más clara, moderna y consistente.</p>
+                    </div>
+                    <ul aria-label="Servicios">
+                                                    <li>Identidad visual</li>
+                                                    <li>Manual de marca</li>
+                                                    <li>Aplicaciones</li>
+                                                    <li>Dirección de arte</li>
+                                            </ul>
                 </div>
             </section>
 
-            <section class="imported-project-gallery container" aria-label="Galería del proyecto Coldtech">
-                                    <figure class="is-image" data-gallery-item data-gallery-index="0" tabindex="0" role="button" aria-label="Abrir imagen 1 de Coldtech">
-                        <img src="/projects/coldtech/01-brand-system.webp" alt="Sistema de identidad y manual de marca Coldtech" loading="eager" decoding="async">
-                    </figure>
-                                    <figure class="is-image" data-gallery-item data-gallery-index="1" tabindex="0" role="button" aria-label="Abrir imagen 2 de Coldtech">
-                        <img src="/projects/coldtech/03-evolution.webp" alt="Evolución de la marca Coldtech de 2005 a 2024" loading="eager" decoding="async">
-                    </figure>
-                                    <figure class="is-image" data-gallery-item data-gallery-index="2" tabindex="0" role="button" aria-label="Abrir imagen 3 de Coldtech">
-                        <img src="/projects/coldtech/07-logo.webp" alt="Logotipo e isotipo renovado de Coldtech" loading="lazy" decoding="async">
-                    </figure>
-                                    <figure class="is-image" data-gallery-item data-gallery-index="3" tabindex="0" role="button" aria-label="Abrir imagen 4 de Coldtech">
-                        <img src="/projects/coldtech/04-exploration.webp" alt="Exploración conceptual del isotipo Coldtech" loading="lazy" decoding="async">
-                    </figure>
-                                    <figure class="is-image" data-gallery-item data-gallery-index="4" tabindex="0" role="button" aria-label="Abrir imagen 5 de Coldtech">
-                        <img src="/projects/coldtech/02-fleet.webp" alt="Aplicación de la identidad Coldtech en vehículos de servicio" loading="lazy" decoding="async">
-                    </figure>
-                                    <figure class="is-image" data-gallery-item data-gallery-index="5" tabindex="0" role="button" aria-label="Abrir imagen 6 de Coldtech">
-                        <img src="/projects/coldtech/05-applications.webp" alt="Aplicaciones corporativas y uniformes Coldtech" loading="lazy" decoding="async">
-                    </figure>
-                                    <figure class="is-image" data-gallery-item data-gallery-index="6" tabindex="0" role="button" aria-label="Abrir imagen 7 de Coldtech">
-                        <img src="/projects/coldtech/06-digital.webp" alt="Aplicación de marca Coldtech en sitio web y LinkedIn" loading="lazy" decoding="async">
-                    </figure>
-                            </section>
+            <section class="imported-project-gallery container" aria-label="Galería de Coldtech">
+                                                                                                        <a href="/projects/coldtech/01-brand-system.webp" class="project-shot reveal" style="--ratio: 1.9127773527161"
+                           aria-label="Ampliar Sistema de identidad y manual de marca Coldtech" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/coldtech/01-brand-system.webp" width="2500" height="1307" alt="Sistema de identidad y manual de marca Coldtech"
+                                 loading="eager" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/coldtech/03-evolution.webp" class="project-shot reveal" style="--ratio: 1.9127773527161"
+                           aria-label="Ampliar Evolución de la marca Coldtech de 2005 a 2024" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/coldtech/03-evolution.webp" width="2500" height="1307" alt="Evolución de la marca Coldtech de 2005 a 2024"
+                                 loading="eager" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/coldtech/07-logo.webp" class="project-shot reveal" style="--ratio: 1.9127773527161"
+                           aria-label="Ampliar Logotipo e isotipo renovado de Coldtech" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/coldtech/07-logo.webp" width="2500" height="1307" alt="Logotipo e isotipo renovado de Coldtech"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/coldtech/04-exploration.webp" class="project-shot reveal" style="--ratio: 1.9127773527161"
+                           aria-label="Ampliar Exploración conceptual del isotipo Coldtech" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/coldtech/04-exploration.webp" width="2500" height="1307" alt="Exploración conceptual del isotipo Coldtech"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/coldtech/02-fleet.webp" class="project-shot reveal" style="--ratio: 1.9127773527161"
+                           aria-label="Ampliar Aplicación de la identidad Coldtech en vehículos de servicio" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/coldtech/02-fleet.webp" width="2500" height="1307" alt="Aplicación de la identidad Coldtech en vehículos de servicio"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/coldtech/05-applications.webp" class="project-shot reveal" style="--ratio: 1.9127773527161"
+                           aria-label="Ampliar Aplicaciones corporativas y uniformes Coldtech" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/coldtech/05-applications.webp" width="2500" height="1307" alt="Aplicaciones corporativas y uniformes Coldtech"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/coldtech/06-digital.webp" class="project-shot reveal" style="--ratio: 1.9127773527161"
+                           aria-label="Ampliar Aplicación de marca Coldtech en sitio web y LinkedIn" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/coldtech/06-digital.webp" width="2500" height="1307" alt="Aplicación de marca Coldtech en sitio web y LinkedIn"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                </section>
 
-            <div class="gallery-lightbox" data-gallery-lightbox hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor de galería Coldtech">
-                <button type="button" class="gallery-lightbox__close" data-gallery-close aria-label="Cerrar galería">×</button>
-                <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--prev" data-gallery-prev aria-label="Imagen anterior">‹</button>
-                <div class="gallery-lightbox__stage"><img src="" alt=""></div>
-                <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--next" data-gallery-next aria-label="Imagen siguiente">›</button>
-                <span class="gallery-lightbox__counter" data-gallery-counter aria-live="polite"></span>
-            </div>
-
-            <section class="project-next container">
-                <p class="eyebrow">¿Tienes un proyecto en mente?</p>
-                <h2>Construyamos algo que destaque.</h2>
-                <a href="#contacto" class="project-link">Hablemos <svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-        </a>
-            </section>
+                            <dialog class="gallery-lightbox" data-gallery-lightbox aria-label="Imágenes de Coldtech">
+                    <div class="gallery-lightbox__bar">
+                        <span aria-hidden="true">Coldtech</span>
+                        <button type="button" data-gallery-close autofocus>Cerrar</button>
+                    </div>
+                    <div class="gallery-lightbox__stage" data-gallery-stage></div>
+                    <div class="gallery-lightbox__bar">
+                                                    <button type="button" data-gallery-prev>Anterior</button>
+                            <span data-gallery-counter aria-live="polite" aria-atomic="true"></span>
+                            <button type="button" data-gallery-next>Siguiente</button>
+                                            </div>
+                </dialog>
+                        <footer class="project-footer container">
+                <a class="project-successor reveal" href="/proyectos/ad50">
+                    <span>Siguiente proyecto</span>
+                    <strong>AD50</strong>
+                </a>
+                <div class="project-inquiry">
+                    <div>
+                        <p>¿Tienes un proyecto en mente?</p>
+                        <h2>Construyamos algo que destaque.</h2>
+                    </div>
+                    <a href="/#contacto" class="project-link">Hablemos</a>
+                </div>
+            </footer>
         </main>
     </div>
     </body>

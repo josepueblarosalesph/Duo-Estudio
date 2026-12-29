@@ -1,361 +1,452 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>DUO Estudio — Soluciones integrales y rápidas</title>
-    <meta name="description" content="Sistemas a medida, imagen corporativa, automatizaciones, foto y video. Tu socio creativo y técnico en un solo lugar.">
+    <title>DUO Estudio — Diseño, tecnología e imagen</title>
+    <meta name="description" content="Estudio creativo y digital en Chile. Diseñamos sitios web, desarrollamos sistemas a medida y creamos identidades de marca, fotografía y video.">
     <meta property="og:title" content="DUO Estudio">
-    <meta property="og:description" content="Sistemas, imagen corporativa, automatizaciones, foto y video. Construido con velocidad y precisión.">
-    <meta name="theme-color" content="#0a0a0a">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="preload" as="style" href="/build/assets/app-DNnkWMhm.css" /><link rel="modulepreload" as="script" href="/build/assets/app-BIoeSZfb.js" /><link rel="stylesheet" href="/build/assets/app-DNnkWMhm.css" data-navigate-track="reload" /><script type="module" src="/build/assets/app-BIoeSZfb.js" data-navigate-track="reload"></script>    <style>
-    :root.dark {
-        color-scheme: dark;
-    }
-</style>
-<script>
-    window.Flux = {
-        applyAppearance (appearance) {
-            let applyDark = () => document.documentElement.classList.add('dark')
-            let applyLight = () => document.documentElement.classList.remove('dark')
-
-            if (appearance === 'system') {
-                let media = window.matchMedia('(prefers-color-scheme: dark)')
-
-                window.localStorage.removeItem('flux.appearance')
-
-                media.matches ? applyDark() : applyLight()
-            } else if (appearance === 'dark') {
-                window.localStorage.setItem('flux.appearance', 'dark')
-
-                applyDark()
-            } else if (appearance === 'light') {
-                window.localStorage.setItem('flux.appearance', 'light')
-
-                applyLight()
+    <meta property="og:description" content="Diseño, tecnología e imagen desde Chile. Conoce los proyectos de DUO Estudio.">
+    <meta name="theme-color" content="#f6f4ef">
+    <script>
+        // Decide before the first paint so the opening animation starts on frame one.
+        (() => {
+            const root = document.documentElement;
+            const system = matchMedia('(prefers-reduced-motion: reduce)');
+            const url = new URL(location.href);
+            let choice;
+            try { choice = sessionStorage.getItem('duo.motion'); } catch {}
+            if (url.searchParams.get('movimiento') === 'completo') {
+                choice = 'full';
+                url.searchParams.delete('movimiento');
+                history.replaceState(history.state, '', url);
+                try { sessionStorage.setItem('duo.motion', choice); } catch {}
             }
-        }
-    }
-
-    window.Flux.applyAppearance(window.localStorage.getItem('flux.appearance') || 'system')
-</script>
-
+            if (choice) root.dataset.motionChoice = choice;
+            root.dataset.motion = choice || (system.matches ? 'reduced' : 'full');
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/duo.svg">
+    <link rel="preload" as="font" href="/build/assets/barlow-condensed-latin-700-normal-BiX1y-Li.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="/build/assets/instrument-sans-latin-wght-normal-C3if3YWj.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="style" href="/build/assets/app-OE40Whnz.css" /><link rel="modulepreload" as="script" href="/build/assets/app-CMkfFapG.js" /><link rel="stylesheet" href="/build/assets/app-OE40Whnz.css" data-navigate-track="reload" /><script type="module" src="/build/assets/app-CMkfFapG.js" data-navigate-track="reload"></script>
 </head>
 <body>
-    <div class="site-shell">
-    <header class="site-header reveal is-visible">
-        <div class="nav-wrap glass">
-            <a href="#top" class="logo-link"><img
-    src="/logo-duo-light.png"
-    alt="DUO Estudio"
-    class="duo-logo nav-logo"
-    width="808"
-    height="415"
->
-</a>
+    <div class="site-shell" id="top" tabindex="-1">
+    <header class="site-header">
+        <div class="nav-wrap">
+            <div class="brand">
+                <a href="#top" aria-label="DUO Estudio, inicio" class="nav-wordmark">dúo<span>®</span></a>
+                <button type="button" class="motion-toggle" data-motion-toggle role="switch" aria-checked="false" aria-label="Movimiento" hidden>
+    <span class="motion-track" aria-hidden="true"></span>
+    <span>Movimiento</span>
+</button>
+            </div>
             <nav class="desktop-nav" aria-label="Navegación principal">
-                <!--[if BLOCK]><![endif]-->                    <a href="#servicios">Servicios</a>
-                                    <a href="#proceso">Proceso</a>
-                                    <a href="#trabajo">Trabajo</a>
-                                    <a href="#contacto">Contacto</a>
+                <!--[if BLOCK]><![endif]-->                    <a href="#trabajo" class="nav-link">Proyectos</a>
+                                    <a href="#servicios" class="nav-link">Servicios</a>
+                                    <a href="#proceso" class="nav-link">Proceso</a>
                 <!--[if ENDBLOCK]><![endif]-->            </nav>
-            <a href="#contacto" data-flux-button="data-flux-button" class="relative items-center font-medium justify-center gap-2 whitespace-nowrap disabled:opacity-75 dark:disabled:opacity-75 disabled:cursor-default disabled:pointer-events-none justify-center h-8 text-sm rounded-md px-3 inline-flex  bg-[var(--color-accent)] hover:bg-[color-mix(in_oklab,_var(--color-accent),_transparent_10%)] text-[var(--color-accent-foreground)] border border-black/10 dark:border-0 shadow-[inset_0px_1px_--theme(--color-white/.2)] [[data-flux-button-group]_&amp;]:border-e-0 [:is([data-flux-button-group]&gt;&amp;:last-child,_[data-flux-button-group]_:last-child&gt;&amp;)]:border-e-[1px] dark:[:is([data-flux-button-group]&gt;&amp;:last-child,_[data-flux-button-group]_:last-child&gt;&amp;)]:border-e-0 dark:[:is([data-flux-button-group]&gt;&amp;:last-child,_[data-flux-button-group]_:last-child&gt;&amp;)]:border-s-[1px] [:is([data-flux-button-group]&gt;&amp;:not(:first-child),_[data-flux-button-group]_:not(:first-child)&gt;&amp;)]:border-s-[color-mix(in_srgb,var(--color-accent-foreground),transparent_85%)]   desktop-cta" style="background:#292929;color:#fff;border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px rgba(255,255,255,.06);" data-flux-group-target="data-flux-group-target">
-        <span>Hablemos</span>
-        
-        
-                    
-                        <svg class="shrink-0 [:where(&amp;)]:size-4" data-flux-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-slot="icon">
-  <path fill-rule="evenodd" d="M4.22 11.78a.75.75 0 0 1 0-1.06L9.44 5.5H5.75a.75.75 0 0 1 0-1.5h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V6.56l-5.22 5.22a.75.75 0 0 1-1.06 0Z" clip-rule="evenodd"/>
-</svg>
-    </a>
+            <a href="#contacto" class="contact-link"><span></span>Hablemos</a>
             <button type="button" class="menu-toggle" data-menu-toggle aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-navigation">
                 <span></span><span></span>
             </button>
         </div>
-        <nav id="mobile-navigation" class="mobile-nav glass" data-mobile-menu aria-label="Navegación móvil" aria-hidden="true">
-            <!--[if BLOCK]><![endif]-->                <a href="#servicios">Servicios</a>
-                            <a href="#proceso">Proceso</a>
-                            <a href="#trabajo">Trabajo</a>
-                            <a href="#contacto">Contacto</a>
-            <!--[if ENDBLOCK]><![endif]-->            <a href="#contacto" data-flux-button="data-flux-button" class="relative items-center font-medium justify-center gap-2 whitespace-nowrap disabled:opacity-75 dark:disabled:opacity-75 disabled:cursor-default disabled:pointer-events-none justify-center h-10 text-sm rounded-lg ps-4 pe-4 inline-flex  bg-[var(--color-accent)] hover:bg-[color-mix(in_oklab,_var(--color-accent),_transparent_10%)] text-[var(--color-accent-foreground)] border border-black/10 dark:border-0 shadow-[inset_0px_1px_--theme(--color-white/.2)] [[data-flux-button-group]_&amp;]:border-e-0 [:is([data-flux-button-group]&gt;&amp;:last-child,_[data-flux-button-group]_:last-child&gt;&amp;)]:border-e-[1px] dark:[:is([data-flux-button-group]&gt;&amp;:last-child,_[data-flux-button-group]_:last-child&gt;&amp;)]:border-e-0 dark:[:is([data-flux-button-group]&gt;&amp;:last-child,_[data-flux-button-group]_:last-child&gt;&amp;)]:border-s-[1px] [:is([data-flux-button-group]&gt;&amp;:not(:first-child),_[data-flux-button-group]_:not(:first-child)&gt;&amp;)]:border-s-[color-mix(in_srgb,var(--color-accent-foreground),transparent_85%)]" style="background:#292929;color:#fff;border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px rgba(255,255,255,.06);" data-flux-group-target="data-flux-group-target">
-        Hablemos
-    </a>
+        <nav id="mobile-navigation" class="mobile-nav" data-mobile-menu data-lenis-prevent aria-label="Navegación móvil" aria-hidden="true" inert>
+            <!--[if BLOCK]><![endif]-->                <a href="#trabajo" style="--order:0">Proyectos</a>
+                            <a href="#servicios" style="--order:1">Servicios</a>
+                            <a href="#proceso" style="--order:2">Proceso</a>
+                            <a href="#contacto" style="--order:3">Contacto</a>
+            <!--[if ENDBLOCK]><![endif]-->            <button type="button" class="motion-toggle" data-motion-toggle role="switch" aria-checked="false" aria-label="Movimiento" hidden>
+    <span class="motion-track" aria-hidden="true"></span>
+    <span>Movimiento</span>
+</button>
         </nav>
     </header>
 
     <main>
-        <section id="top" class="hero">
-            <div class="hero-media" aria-hidden="true"><img src="/hero-bg.jpg" alt=""><div class="bg-grid"></div><div class="radial"></div><div class="noise"></div></div>
-            <div class="container hero-content">
-                <div class="availability reveal is-visible"><span><i></i>Disponibles para nuevos proyectos · 2026</span></div>
-                <h1 class="reveal is-visible">Soluciones <em>integrales</em>,<br> entregadas con velocidad.</h1>
-                <p class="hero-copy reveal is-visible">Somos DUO Estudio. Diseñamos sistemas, marcas, automatizaciones y contenido visual — todo bajo un mismo equipo. Una sola conversación, un solo entregable.</p>
-                <div class="hero-actions reveal is-visible">
-                    <a href="#contacto" data-flux-button="data-flux-button" class="relative items-center font-medium justify-center gap-2 whitespace-nowrap disabled:opacity-75 dark:disabled:opacity-75 disabled:cursor-default disabled:pointer-events-none justify-center h-10 text-sm rounded-lg ps-4 pe-3 inline-flex  bg-[var(--color-accent)] hover:bg-[color-mix(in_oklab,_var(--color-accent),_transparent_10%)] text-[var(--color-accent-foreground)] border border-black/10 dark:border-0 shadow-[inset_0px_1px_--theme(--color-white/.2)] [[data-flux-button-group]_&amp;]:border-e-0 [:is([data-flux-button-group]&gt;&amp;:last-child,_[data-flux-button-group]_:last-child&gt;&amp;)]:border-e-[1px] dark:[:is([data-flux-button-group]&gt;&amp;:last-child,_[data-flux-button-group]_:last-child&gt;&amp;)]:border-e-0 dark:[:is([data-flux-button-group]&gt;&amp;:last-child,_[data-flux-button-group]_:last-child&gt;&amp;)]:border-s-[1px] [:is([data-flux-button-group]&gt;&amp;:not(:first-child),_[data-flux-button-group]_:not(:first-child)&gt;&amp;)]:border-s-[color-mix(in_srgb,var(--color-accent-foreground),transparent_85%)]" style="background:#292929;color:#fff;border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px rgba(255,255,255,.06);" data-flux-group-target="data-flux-group-target">
-        <span>Agenda una llamada</span>
-        
-        
-                    
-                        <svg class="shrink-0 [:where(&amp;)]:size-4" data-flux-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-slot="icon">
-  <path fill-rule="evenodd" d="M4.22 11.78a.75.75 0 0 1 0-1.06L9.44 5.5H5.75a.75.75 0 0 1 0-1.5h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V6.56l-5.22 5.22a.75.75 0 0 1-1.06 0Z" clip-rule="evenodd"/>
-</svg>
-    </a>
-                    <a href="#servicios" data-flux-button="data-flux-button" class="relative items-center font-medium justify-center gap-2 whitespace-nowrap disabled:opacity-75 dark:disabled:opacity-75 disabled:cursor-default disabled:pointer-events-none justify-center h-10 text-sm rounded-lg ps-4 pe-4 inline-flex  bg-transparent hover:bg-zinc-800/5 dark:hover:bg-white/15 text-zinc-800 dark:text-white">
-        Ver servicios
-    </a>
-                </div>
-                <div class="hero-brand reveal is-visible" aria-label="DUO Estudio">
-                    <span class="hero-brand__line"></span>
-                    <img
-    src="/logo-duo-light.png"
-    alt="DUO Estudio"
-    class="duo-logo hero-logo-size"
-    width="808"
-    height="415"
->
-                    <span class="hero-brand__line"></span>
+        <section class="hero" aria-label="DUO Estudio" data-hero>
+            <div class="hero-photos" aria-hidden="true">
+                <!--[if BLOCK]><![endif]-->                    <div class="hero-photo is-active" data-slide="open-lab">
+                        <div class="hero-frame">
+                            <!--[if BLOCK]><![endif]-->                                <video src="/projects/portfolio/open-lab-impresion.mp4" poster="/projects/portfolio/open-lab-impresion.webp" muted loop playsinline preload="none"></video>
+                            <!--[if ENDBLOCK]><![endif]-->                        </div>
+                    </div>
+                                    <div class="hero-photo " data-slide="coldtech">
+                        <div class="hero-frame">
+                            <!--[if BLOCK]><![endif]-->                                <picture>
+                                    <source media="(max-aspect-ratio: 1/1)" srcset="/projects/coldtech/05-applications.webp">
+                                    <img src="/projects/coldtech/01-brand-system.webp" alt="" fetchpriority="low">
+                                </picture>
+                            <!--[if ENDBLOCK]><![endif]-->                        </div>
+                    </div>
+                                    <div class="hero-photo " data-slide="ad50">
+                        <div class="hero-frame">
+                            <!--[if BLOCK]><![endif]-->                                <img src="/projects/portfolio/ad50.webp" alt="" fetchpriority="low">
+                            <!--[if ENDBLOCK]><![endif]-->                        </div>
+                    </div>
+                                    <div class="hero-photo " data-slide="kerastase-evento-final-2025">
+                        <div class="hero-frame">
+                            <!--[if BLOCK]><![endif]-->                                <img src="/projects/portfolio/galleries/kerastase-evento-final-2025/kerastase-barrio-italia-248.webp" alt="" fetchpriority="low">
+                            <!--[if ENDBLOCK]><![endif]-->                        </div>
+                    </div>
+                                    <div class="hero-photo " data-slide="ad-consulting">
+                        <div class="hero-frame">
+                            <!--[if BLOCK]><![endif]-->                                <img src="/projects/portfolio/ad-consulting.webp" alt="" fetchpriority="low">
+                            <!--[if ENDBLOCK]><![endif]-->                        </div>
+                    </div>
+                <!--[if ENDBLOCK]><![endif]-->            </div>
+            <div class="hero-copy">
+                <p class="hero-caption"><span class="duo-mark" aria-hidden="true"></span>Diseño web y sistemas <span class="caption-rule"></span> Chile</p>
+                <h1>
+                    <span class="line">Dos miradas.</span>
+                    <span class="line">Una gran <span class="marked">idea.<svg class="ink" aria-hidden="true" viewBox="0 0 320 163" fill="none" preserveAspectRatio="none">
+                        <path pathLength="1" d="M241 15C153 -2 8 43 6 110C4 174 207 151 287 87C368 20 246 -15 107 32C79 41 49 56 38 68"/>
+                    </svg></span></span>
+                </h1>
+            </div>
+            <div class="hero-foot">
+                <a class="explore" href="#trabajo"><span aria-hidden="true"></span>Explorar proyectos</a>
+                <div class="filmstrip" role="group" aria-label="Selección de proyectos">
+                    <div class="filmstrip-controls">
+                        <!--[if BLOCK]><![endif]-->                            <button type="button" aria-label="Mostrar Open Lab" aria-pressed="true"
+                                data-url="/proyectos/open-lab" data-title="Open Lab">
+                                <img src="/projects/portfolio/open-lab-impresion.webp" alt="" fetchpriority="low">
+                            </button>
+                                                    <button type="button" aria-label="Mostrar Coldtech" aria-pressed="false"
+                                data-url="/proyectos/coldtech" data-title="Coldtech">
+                                <img src="/projects/coldtech/01-brand-system.webp" alt="" fetchpriority="low">
+                            </button>
+                                                    <button type="button" aria-label="Mostrar AD50" aria-pressed="false"
+                                data-url="/proyectos/ad50" data-title="AD50">
+                                <img src="/projects/portfolio/ad50.webp" alt="" fetchpriority="low">
+                            </button>
+                                                    <button type="button" aria-label="Mostrar Kérastase · Barrio Italia" aria-pressed="false"
+                                data-url="/proyectos/kerastase-evento-final-2025" data-title="Kérastase · Barrio Italia">
+                                <img src="/projects/portfolio/galleries/kerastase-evento-final-2025/kerastase-barrio-italia-248.webp" alt="" fetchpriority="low">
+                            </button>
+                                                    <button type="button" aria-label="Mostrar AD Consulting" aria-pressed="false"
+                                data-url="/proyectos/ad-consulting" data-title="AD Consulting">
+                                <img src="/projects/portfolio/ad-consulting.webp" alt="" fetchpriority="low">
+                            </button>
+                        <!--[if ENDBLOCK]><![endif]-->                    </div>
+                    <div class="frame-info" aria-live="polite">
+                        <a href="/proyectos/open-lab">Open Lab</a>
+                        <span><span data-frame-number>01</span> / 05</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="marquee" aria-label="Capacidades">
-            <div class="marquee-track">
-                <!--[if BLOCK]><![endif]-->                    <span>Sistemas<i></i></span>
-                                    <span>Branding<i></i></span>
-                                    <span>Automatizaciones<i></i></span>
-                                    <span>Foto<i></i></span>
-                                    <span>Video<i></i></span>
-                                    <span>Identidad<i></i></span>
-                                    <span>Web apps<i></i></span>
-                                    <span>Reels<i></i></span>
-                                    <span>Workflows<i></i></span>
-                                    <span>Dashboards<i></i></span>
-                                    <span>Sistemas<i></i></span>
-                                    <span>Branding<i></i></span>
-                                    <span>Automatizaciones<i></i></span>
-                                    <span>Foto<i></i></span>
-                                    <span>Video<i></i></span>
-                                    <span>Identidad<i></i></span>
-                                    <span>Web apps<i></i></span>
-                                    <span>Reels<i></i></span>
-                                    <span>Workflows<i></i></span>
-                                    <span>Dashboards<i></i></span>
+        <section class="studio container reveal" aria-label="El estudio">
+            <div class="studio-sign" aria-hidden="true">
+                <svg viewBox="0 0 200 170" fill="none" stroke="currentColor" stroke-width="2">
+                    <!--[if BLOCK]><![endif]-->                        <ellipse cx="100" cy="85" rx="85" ry="32" transform="rotate(-72 100 85)" />
+                                            <ellipse cx="100" cy="85" rx="85" ry="32" transform="rotate(-60 100 85)" />
+                                            <ellipse cx="100" cy="85" rx="85" ry="32" transform="rotate(-48 100 85)" />
+                                            <ellipse cx="100" cy="85" rx="85" ry="32" transform="rotate(-36 100 85)" />
+                                            <ellipse cx="100" cy="85" rx="85" ry="32" transform="rotate(-24 100 85)" />
+                                            <ellipse cx="100" cy="85" rx="85" ry="32" transform="rotate(-12 100 85)" />
+                                            <ellipse cx="100" cy="85" rx="85" ry="32" transform="rotate(0 100 85)" />
+                                            <ellipse cx="100" cy="85" rx="85" ry="32" transform="rotate(12 100 85)" />
+                                            <ellipse cx="100" cy="85" rx="85" ry="32" transform="rotate(24 100 85)" />
+                                            <ellipse cx="100" cy="85" rx="85" ry="32" transform="rotate(36 100 85)" />
+                                            <ellipse cx="100" cy="85" rx="85" ry="32" transform="rotate(48 100 85)" />
+                                            <ellipse cx="100" cy="85" rx="85" ry="32" transform="rotate(60 100 85)" />
+                                            <ellipse cx="100" cy="85" rx="85" ry="32" transform="rotate(72 100 85)" />
+                    <!--[if ENDBLOCK]><![endif]-->                </svg>
+            </div>
+            <p class="studio-text">Somos Dúo, un estudio independiente en Chile. Diseñamos sitios web y desarrollamos sistemas a medida. También creamos marcas y contamos historias con fotos y video.</p>
+        </section>
+
+        <section id="trabajo" class="portfolio container" tabindex="-1">
+            <div class="section-head">
+                <h2 class="display-title reveal">Proyectos<span>(12)</span></h2>
+                <div class="view-options" role="group" aria-label="Vista de proyectos" hidden>
+                    <button type="button" aria-pressed="true" data-view="grid"><i aria-hidden="true"></i>Galería</button>
+                    <button type="button" aria-pressed="false" data-view="index"><i aria-hidden="true"></i>Índice</button>
+                </div>
+            </div>
+            <div class="work-grid">
+                <!--[if BLOCK]><![endif]-->                    <a href="/proyectos/open-lab" class="work-card reveal work-lead work-web">
+                        <div class="work-card__media">
+                            <div class="work-visual">
+                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/open-lab.webp" alt="" loading="lazy" decoding="async">
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                            <!--[if BLOCK]><![endif]-->                                <picture class="work-screen">
+                                    <!--[if BLOCK]><![endif]-->                                        <source media="(max-width: 767px)" srcset="/projects/portfolio/galleries/open-lab/02-movil.webp">
+                                    <!--[if ENDBLOCK]><![endif]-->                                    <img src="/projects/portfolio/galleries/open-lab/01-inicio.webp" alt="" loading="lazy" decoding="async">
+                                </picture>
+                            <!--[if ENDBLOCK]><![endif]-->                        </div>
+                        <h3>Open Lab</h3>
+                        <span>Desarrollo web</span>
+                        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                    </a>
+                                    <a href="/proyectos/coldtech" class="work-card reveal featured">
+                        <div class="work-card__media">
+                            <div class="work-visual">
+                                <!--[if BLOCK]><![endif]-->                                    <!--[if BLOCK]><![endif]-->                                        <img src="/projects/coldtech/01-brand-system.webp" alt="Sistema gráfico de Coldtech" loading="lazy" decoding="async">
+                                                                            <img src="/projects/coldtech/02-fleet.webp" alt="Aplicación de la marca en vehículos de servicio" loading="lazy" decoding="async">
+                                    <!--[if ENDBLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                        </div>
+                        <h3>Coldtech</h3>
+                        <span>Identidad visual</span>
+                        <!--[if BLOCK]><![endif]-->                            <time datetime="2024">2024</time>
+                        <!--[if ENDBLOCK]><![endif]-->                    </a>
+                                    <a href="/proyectos/ad50" class="work-card reveal work-web">
+                        <div class="work-card__media">
+                            <div class="work-visual">
+                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/ad50.webp" alt="" loading="lazy" decoding="async">
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                            <!--[if BLOCK]><![endif]-->                                <picture class="work-screen">
+                                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                                    <img src="/projects/portfolio/galleries/ad50/01-portada.webp" alt="" loading="lazy" decoding="async">
+                                </picture>
+                            <!--[if ENDBLOCK]><![endif]-->                        </div>
+                        <h3>AD50</h3>
+                        <span>Sistema web</span>
+                        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                    </a>
+                                    <a href="/proyectos/kerastase-gloss-absolu-creme" class="work-card reveal">
+                        <div class="work-card__media">
+                            <div class="work-visual">
+                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-474.webp" alt="" loading="lazy" decoding="async">
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                        </div>
+                        <h3>Kérastase · Gloss Absolu</h3>
+                        <span>Fotografía</span>
+                        <!--[if BLOCK]><![endif]-->                            <time datetime="2026">2026</time>
+                        <!--[if ENDBLOCK]><![endif]-->                    </a>
+                                    <a href="/proyectos/uriage-evento-zapallar" class="work-card reveal">
+                        <div class="work-card__media">
+                            <div class="work-visual">
+                                <!--[if BLOCK]><![endif]-->                                    <video src="/projects/portfolio/uriage-preview.mp4" poster="/projects/portfolio/uriage-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                        </div>
+                        <h3>Uriage · Evento Zapallar</h3>
+                        <span>Video</span>
+                        <!--[if BLOCK]><![endif]-->                            <time datetime="2026">2026</time>
+                        <!--[if ENDBLOCK]><![endif]-->                    </a>
+                                    <a href="/proyectos/ad-consulting" class="work-card reveal work-web">
+                        <div class="work-card__media">
+                            <div class="work-visual">
+                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/ad-consulting.webp" alt="" loading="lazy" decoding="async">
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                            <!--[if BLOCK]><![endif]-->                                <picture class="work-screen">
+                                    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                                    <img src="/projects/portfolio/galleries/ad-consulting/01-inicio.webp" alt="" loading="lazy" decoding="async">
+                                </picture>
+                            <!--[if ENDBLOCK]><![endif]-->                        </div>
+                        <h3>AD Consulting</h3>
+                        <span>Sitio corporativo</span>
+                        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                    </a>
+                                    <a href="/proyectos/wlstudio-woman-secret" class="work-card reveal">
+                        <div class="work-card__media">
+                            <div class="work-visual">
+                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/galleries/wlstudio-woman-secret/WLS-Sky-Costanera-313.webp" alt="" loading="lazy" decoding="async">
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                        </div>
+                        <h3>WLStudio · Woman Secret</h3>
+                        <span>Fotografía</span>
+                        <!--[if BLOCK]><![endif]-->                            <time datetime="2024">2024</time>
+                        <!--[if ENDBLOCK]><![endif]-->                    </a>
+                                    <a href="/proyectos/ashtanga-yoga-limache" class="work-card reveal">
+                        <div class="work-card__media">
+                            <div class="work-visual">
+                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/ashtanga-yoga.webp" alt="" loading="lazy" decoding="async">
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                        </div>
+                        <h3>Ashtanga Yoga Limache</h3>
+                        <span>Diseño web</span>
+                        <!--[if BLOCK]><![endif]-->                            <time datetime="2026">2026</time>
+                        <!--[if ENDBLOCK]><![endif]-->                    </a>
+                                    <a href="/proyectos/kerastase-evento-final-2025" class="work-card reveal">
+                        <div class="work-card__media">
+                            <div class="work-visual">
+                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/galleries/kerastase-evento-final-2025/kerastase-barrio-italia-102.webp" alt="" loading="lazy" decoding="async">
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                        </div>
+                        <h3>Kérastase · Evento Final 2025</h3>
+                        <span>Fotografía</span>
+                        <!--[if BLOCK]><![endif]-->                            <time datetime="2025">2025</time>
+                        <!--[if ENDBLOCK]><![endif]-->                    </a>
+                                    <a href="/proyectos/tren-a-limache" class="work-card reveal">
+                        <div class="work-card__media">
+                            <div class="work-visual">
+                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/tren-a-limache.webp" alt="" loading="lazy" decoding="async">
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                        </div>
+                        <h3>Cristóbal Briceño · Tren a Limache</h3>
+                        <span>Video</span>
+                        <!--[if BLOCK]><![endif]-->                            <time datetime="2024">2024</time>
+                        <!--[if ENDBLOCK]><![endif]-->                    </a>
+                                    <a href="/proyectos/pacific-queens" class="work-card reveal">
+                        <div class="work-card__media">
+                            <div class="work-visual">
+                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/pacific-queens.webp" alt="" loading="lazy" decoding="async">
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                        </div>
+                        <h3>Pacific Queens</h3>
+                        <span>Diseño web</span>
+                        <!--[if BLOCK]><![endif]-->                            <time datetime="2024">2024</time>
+                        <!--[if ENDBLOCK]><![endif]-->                    </a>
+                                    <a href="/proyectos/wls-las-majadas" class="work-card reveal">
+                        <div class="work-card__media">
+                            <div class="work-visual">
+                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/galleries/wls-las-majadas/WLS-Las-Majadas-366.webp" alt="" loading="lazy" decoding="async">
+                                <!--[if ENDBLOCK]><![endif]-->                            </div>
+                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                        </div>
+                        <h3>WLStudio · Las Majadas</h3>
+                        <span>Fotografía</span>
+                        <!--[if BLOCK]><![endif]-->                            <time datetime="2024">2024</time>
+                        <!--[if ENDBLOCK]><![endif]-->                    </a>
                 <!--[if ENDBLOCK]><![endif]-->            </div>
         </section>
 
-        <section id="servicios" class="section">
-            <div class="container">
-                <div class="section-heading reveal"><div><p class="eyebrow"><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/>
-</svg>
-
-         Qué hacemos</p><h2>Un equipo, cuatro capacidades.</h2></div><p>Resolvemos lo digital y lo visual de tu negocio sin pasar por cinco proveedores. Más rapidez, más coherencia.</p></div>
-                <div class="service-grid">
-                    <!--[if BLOCK]><![endif]-->                        <article class="card service-card reveal">
-                            <div class="icon-box"><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/>
-</svg>
-
-        </div>
-                            <h3>Sistemas a medida</h3><p>Plataformas web, dashboards y SaaS construidos con stacks modernos. Rápidos, escalables y mantenibles.</p>
-                            <ul><!--[if BLOCK]><![endif]--><li>Web apps</li><li>Dashboards</li><li>Integraciones API</li><!--[if ENDBLOCK]><![endif]--></ul>
-                        </article>
-                                            <article class="card service-card reveal">
-                            <div class="icon-box"><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/>
-</svg>
-
-        </div>
-                            <h3>Imagen corporativa</h3><p>Identidad visual coherente: logos, sistemas de marca y guías que comunican lo que tu negocio realmente es.</p>
-                            <ul><!--[if BLOCK]><![endif]--><li>Branding</li><li>Logo &amp; sistema</li><li>Manual de marca</li><!--[if ENDBLOCK]><![endif]--></ul>
-                        </article>
-                                            <article class="card service-card reveal">
-                            <div class="icon-box"><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>
-</svg>
-
-        </div>
-                            <h3>Automatizaciones</h3><p>Procesos que se ejecutan solos. Conecta herramientas, reduce trabajo manual y libera tiempo de tu equipo.</p>
-                            <ul><!--[if BLOCK]><![endif]--><li>Workflows</li><li>Bots &amp; IA</li><li>Integraciones</li><!--[if ENDBLOCK]><![endif]--></ul>
-                        </article>
-                                            <article class="card service-card reveal">
-                            <div class="icon-box"><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z"/>
-  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z"/>
-</svg>
-
-        </div>
-                            <h3>Foto y video</h3><p>Contenido visual con dirección y propósito. Producto, marca, eventos y reels con acabado profesional.</p>
-                            <ul><!--[if BLOCK]><![endif]--><li>Producto</li><li>Branding visual</li><li>Reels &amp; social</li><!--[if ENDBLOCK]><![endif]--></ul>
-                        </article>
-                    <!--[if ENDBLOCK]><![endif]-->                </div>
-            </div>
-        </section>
-
-        <section id="proceso" class="section">
-            <div class="container">
-                <div class="simple-heading reveal"><p class="eyebrow">Proceso</p><h2>Rápido por diseño, no por improvisación.</h2></div>
-                <div class="process-grid">
-                    <!--[if BLOCK]><![endif]-->                        <article class="process-card reveal"><span>01</span><h3>Descubrimos</h3><p>Sesión rápida para entender el negocio, objetivos y prioridades.</p></article>
-                                            <article class="process-card reveal"><span>02</span><h3>Diseñamos</h3><p>Propuesta clara con alcance, timeline y entregables medibles.</p></article>
-                                            <article class="process-card reveal"><span>03</span><h3>Construimos</h3><p>Iteraciones cortas, demos frecuentes y comunicación directa.</p></article>
-                                            <article class="process-card reveal"><span>04</span><h3>Lanzamos</h3><p>Entrega, soporte y mejoras continuas. Tú creces, nosotros ajustamos.</p></article>
-                    <!--[if ENDBLOCK]><![endif]-->                </div>
-            </div>
-        </section>
-
-        <section id="trabajo" class="section">
-            <div class="container">
-                <div class="simple-heading reveal"><p class="eyebrow">Trabajo</p><h2>Casos seleccionados.</h2></div>
-                <article class="featured-project reveal">
-                    <div class="featured-project__intro">
-                        <div><p class="eyebrow">Branding · Coldtech</p><h3>Una identidad renovada para más de 30 años de experiencia.</h3></div>
-                        <p>Rediseñamos el universo visual de Coldtech para proyectar su trayectoria en refrigeración industrial con una marca más clara, moderna y consistente.</p>
-                    </div>
-                    <div class="coldtech-gallery coldtech-gallery--preview">
-                        <figure><img src="/projects/coldtech/01-brand-system.webp" alt="Sistema de identidad y manual de marca Coldtech" loading="lazy"></figure>
-                        <figure><img src="/projects/coldtech/05-applications.webp" alt="Aplicaciones corporativas y uniformes Coldtech" loading="lazy"></figure>
-                    </div>
-                    <div class="featured-project__footer">
-                        <div class="featured-project__meta"><span>Identidad visual</span><span>Manual de marca</span><span>Aplicaciones</span></div>
-                        <a href="/proyectos/coldtech" class="project-link">Ver proyecto <svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-        </a>
-                    </div>
-                </article>
-                <div class="work-grid">
-                    <!--[if BLOCK]><![endif]-->                        <a href="/proyectos/ashtanga-yoga-limache" class="work-card work-card--media reveal">
-                            <div class="work-card__media">
-                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/ashtanga-yoga.webp" alt="Ashtanga Yoga Limache" loading="lazy">
-                                <!--[if ENDBLOCK]><![endif]-->                            </div>
-                            <div class="work-card__shade"></div><span>Diseño web</span><div class="work-card__copy"><h3>Ashtanga Yoga Limache</h3><p>Diseño de una experiencia digital clara y cercana para una comunidad dedicada a la práctica de Ashtanga Yoga en Limache.</p></div><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-                                </a>
-                                            <a href="/proyectos/kerastase-gloss-absolu-creme" class="work-card work-card--media reveal">
-                            <div class="work-card__media">
-                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/kerastase-gloss.webp" alt="Kérastase · Gloss Absolu" loading="lazy">
-                                <!--[if ENDBLOCK]><![endif]-->                            </div>
-                            <div class="work-card__shade"></div><span>Fotografía</span><div class="work-card__copy"><h3>Kérastase · Gloss Absolu</h3><p>Registro editorial para el lanzamiento de Gloss Absolu, capturando producto, experiencia y detalles de marca.</p></div><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-                                </a>
-                                            <a href="/proyectos/kerastase-evento-final-2025" class="work-card work-card--media reveal">
-                            <div class="work-card__media">
-                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/kerastase-evento.webp" alt="Kérastase · Evento Final 2025" loading="lazy">
-                                <!--[if ENDBLOCK]><![endif]-->                            </div>
-                            <div class="work-card__shade"></div><span>Fotografía</span><div class="work-card__copy"><h3>Kérastase · Evento Final 2025</h3><p>Cobertura fotográfica de una experiencia de marca, con foco en las personas, la atmósfera y los momentos clave.</p></div><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-                                </a>
-                                            <a href="/proyectos/uriage-evento-zapallar" class="work-card work-card--media reveal">
-                            <div class="work-card__media">
-                                <!--[if BLOCK]><![endif]-->                                    <video src="/projects/portfolio/uriage-zapallar.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Uriage · Evento Zapallar"></video>
-                                <!--[if ENDBLOCK]><![endif]-->                            </div>
-                            <div class="work-card__shade"></div><span>Video</span><div class="work-card__copy"><h3>Uriage · Evento Zapallar</h3><p>Pieza audiovisual creada para registrar la energía, el entorno y la experiencia de un encuentro de marca en Zapallar.</p></div><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-                                </a>
-                                            <a href="/proyectos/wlstudio-woman-secret" class="work-card work-card--media reveal">
-                            <div class="work-card__media">
-                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/wlstudio-woman-secret.webp" alt="WLStudio · Woman Secret" loading="lazy">
-                                <!--[if ENDBLOCK]><![endif]-->                            </div>
-                            <div class="work-card__shade"></div><span>Fotografía</span><div class="work-card__copy"><h3>WLStudio · Woman Secret</h3><p>Producción fotográfica enfocada en movimiento, comunidad y experiencia de marca en un entorno urbano.</p></div><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-                                </a>
-                                            <a href="/proyectos/wls-las-majadas" class="work-card work-card--media reveal">
-                            <div class="work-card__media">
-                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/wls-las-majadas.webp" alt="WLStudio · Las Majadas" loading="lazy">
-                                <!--[if ENDBLOCK]><![endif]-->                            </div>
-                            <div class="work-card__shade"></div><span>Fotografía</span><div class="work-card__copy"><h3>WLStudio · Las Majadas</h3><p>Registro documental de una jornada de bienestar, combinando arquitectura, naturaleza y experiencias compartidas.</p></div><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-                                </a>
-                                            <a href="/proyectos/tren-a-limache" class="work-card work-card--media reveal">
-                            <div class="work-card__media">
-                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/tren-a-limache.webp" alt="Cristóbal Briceño · Tren a Limache" loading="lazy">
-                                <!--[if ENDBLOCK]><![endif]-->                            </div>
-                            <div class="work-card__shade"></div><span>Video</span><div class="work-card__copy"><h3>Cristóbal Briceño · Tren a Limache</h3><p>Producción audiovisual para una pieza musical construida desde el paisaje, el trayecto y una mirada documental.</p></div><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-                                </a>
-                                            <a href="/proyectos/pacific-queens" class="work-card work-card--media reveal">
-                            <div class="work-card__media">
-                                <!--[if BLOCK]><![endif]-->                                    <img src="/projects/portfolio/pacific-queens.webp" alt="Pacific Queens" loading="lazy">
-                                <!--[if ENDBLOCK]><![endif]-->                            </div>
-                            <div class="work-card__shade"></div><span>Diseño web</span><div class="work-card__copy"><h3>Pacific Queens</h3><p>Diseño y desarrollo de una presencia digital visual, flexible y orientada a presentar una identidad con personalidad propia.</p></div><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-                                </a>
-                    <!--[if ENDBLOCK]><![endif]-->                </div>
-            </div>
-        </section>
-
-        <section id="contacto" class="section contact-section">
-            <div class="container">
-                <div class="contact-card card reveal"><div class="bg-grid"></div><div class="contact-glow"></div>
-                    <div class="contact-copy"><p class="eyebrow">Hablemos</p><h2>¿Tienes una idea?<br><em>La hacemos realidad.</em></h2>
-                        <ul><!--[if BLOCK]><![endif]--><li><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/>
-</svg>
-
-        Un solo equipo, sin intermediarios</li><li><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/>
-</svg>
-
-        Entregas en semanas, no en meses</li><li><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/>
-</svg>
-
-        Comunicación directa con quien construye</li><!--[if ENDBLOCK]><![endif]--></ul>
-                    </div>
-                    <div class="contact-links">
-                        <a href="mailto:duoestudio.contacto@gmail.com"><span class="icon-box"><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
-</svg>
-
-        </span><span><small>Escríbenos</small><strong>duoestudio.contacto@gmail.com</strong></span><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-        </a>
-                        <a href="https://wa.me/56966372809" target="_blank" rel="noopener"><span class="icon-box"><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/>
-</svg>
-
-        </span><span><small>WhatsApp</small><strong>+56 9 6637 2809</strong></span><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-        </a>
-                    </div>
+        <section id="servicios" class="services" tabindex="-1">
+            <div class="container service-layout">
+                <div class="service-intro">
+                    <h2 class="display-title reveal">Servicios</h2>
+                    <div class="service-print" aria-hidden="true">
+                        <!--[if BLOCK]><![endif]-->                            <svg viewBox="0 0 260 240" fill="none" stroke="currentColor" stroke-width="2" class="is-current">
+                                <!--[if BLOCK]><![endif]-->                                    <!--[if BLOCK]><![endif]-->                                            <rect x="12" y="10" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <rect x="17" y="16" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <rect x="22" y="22" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <rect x="27" y="28" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <rect x="32" y="34" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <rect x="37" y="40" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <rect x="42" y="46" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <rect x="47" y="52" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <rect x="52" y="58" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <rect x="57" y="64" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <rect x="62" y="70" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <rect x="67" y="76" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <rect x="72" y="82" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <rect x="77" y="88" width="170" height="134" rx="2" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                            </svg>
+                                                    <svg viewBox="0 0 260 240" fill="none" stroke="currentColor" stroke-width="2" class="">
+                                <!--[if BLOCK]><![endif]-->                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(0 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(12.86 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(25.72 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(38.58 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(51.44 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(64.3 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(77.16 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(90.02 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(102.88 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(115.74 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(128.6 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(141.46 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(154.32 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <ellipse cx="130" cy="120" rx="107" ry="47" transform="rotate(167.18 130 120)" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                            </svg>
+                                                    <svg viewBox="0 0 260 240" fill="none" stroke="currentColor" stroke-width="2" class="">
+                                <!--[if BLOCK]><![endif]-->                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 25C130 25 130 137 246 137" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 31C130 31 130 143 246 143" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 37C130 37 130 149 246 149" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 43C130 43 130 155 246 155" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 49C130 49 130 161 246 161" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 55C130 55 130 167 246 167" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 61C130 61 130 173 246 173" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 67C130 67 130 179 246 179" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 73C130 73 130 185 246 185" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 79C130 79 130 191 246 191" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 85C130 85 130 197 246 197" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 91C130 91 130 203 246 203" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 97C130 97 130 209 246 209" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <path d="M14 103C130 103 130 215 246 215" />
+                                            <!--[if ENDBLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                            </svg>
+                                                    <svg viewBox="0 0 260 240" fill="none" stroke="currentColor" stroke-width="2" class="">
+                                <!--[if BLOCK]><![endif]-->                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="69" cy="120" r="48" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="78" cy="120" r="58.529889228653" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="87" cy="120" r="68.447819569926" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="96" cy="120" r="77.177396962595" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="105" cy="120" r="84.211290099321" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="114" cy="120" r="89.140714678158" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="123" cy="120" r="91.679190460314" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="132" cy="120" r="91.679190460314" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="141" cy="120" r="89.140714678158" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="150" cy="120" r="84.211290099321" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="159" cy="120" r="77.177396962595" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="168" cy="120" r="68.447819569926" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="177" cy="120" r="58.529889228653" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                                                    <!--[if BLOCK]><![endif]-->                                            <circle cx="186" cy="120" r="48" />
+                                    <!--[if ENDBLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                            </svg>
+                        <!--[if ENDBLOCK]><![endif]-->                    </div>
                 </div>
+                <div class="service-list">
+                    <!--[if BLOCK]><![endif]-->                        <article class="service-card reveal">
+                            <span class="number">01</span>
+                            <div>
+                                <h3>Sistemas a medida</h3>
+                                <p>Desarrollamos sitios web, plataformas y aplicaciones que se adaptan a la forma en que trabaja tu equipo.</p>
+                                <p class="disciplines">Aplicaciones web · Paneles de control · API</p>
+                            </div>
+                        </article>
+                                            <article class="service-card reveal">
+                            <span class="number">02</span>
+                            <div>
+                                <h3>Imagen corporativa</h3>
+                                <p>Diseñamos identidades que se reconocen en una etiqueta, en la calle y en una pantalla.</p>
+                                <p class="disciplines">Logotipos · Sistemas visuales · Manuales de marca</p>
+                            </div>
+                        </article>
+                                            <article class="service-card reveal">
+                            <span class="number">03</span>
+                            <div>
+                                <h3>Automatizaciones</h3>
+                                <p>Conectamos las herramientas que ya usas para que los datos lleguen a tiempo y las tareas repetitivas se hagan solas.</p>
+                                <p class="disciplines">Flujos de trabajo · Bots · Integraciones</p>
+                            </div>
+                        </article>
+                                            <article class="service-card reveal">
+                            <span class="number">04</span>
+                            <div>
+                                <h3>Foto y video</h3>
+                                <p>Desde la dirección de arte hasta el último corte, producimos imágenes para campañas, productos y eventos.</p>
+                                <p class="disciplines">Fotografía · Producción audiovisual · Edición</p>
+                            </div>
+                        </article>
+                    <!--[if ENDBLOCK]><![endif]-->                </div>
             </div>
+        </section>
+
+        <section id="proceso" class="process container" tabindex="-1">
+            <h2 class="display-title reveal">Cómo trabajamos</h2>
+            <div class="process-grid">
+                <!--[if BLOCK]><![endif]-->                    <article class="process-card reveal">
+                        <span class="number">01</span>
+                        <h3>Descubrimos</h3>
+                        <p>Conversamos sobre tu negocio, tu público y lo que quieres cambiar.</p>
+                    </article>
+                                    <article class="process-card reveal">
+                        <span class="number">02</span>
+                        <h3>Diseñamos</h3>
+                        <p>Acordamos una dirección creativa, los plazos y qué vas a recibir.</p>
+                    </article>
+                                    <article class="process-card reveal">
+                        <span class="number">03</span>
+                        <h3>Construimos</h3>
+                        <p>Compartimos avances y probamos contigo cada parte del proyecto.</p>
+                    </article>
+                                    <article class="process-card reveal">
+                        <span class="number">04</span>
+                        <h3>Lanzamos</h3>
+                        <p>Entregamos el trabajo, acompañamos el estreno y afinamos los detalles.</p>
+                    </article>
+                <!--[if ENDBLOCK]><![endif]-->            </div>
         </section>
     </main>
 
-    <footer><div class="container"><div><img
-    src="/logo-duo-light.png"
-    alt="DUO Estudio"
-    class="duo-logo footer-logo"
-    width="808"
-    height="415"
->
-<span>© 2026 DUO Estudio</span></div><p>Diseñado y construido en casa.</p></div></footer>
+    <footer id="contacto" class="contact" tabindex="-1">
+        <div class="container">
+            <h2 class="display-title reveal"><a href="mailto:duoestudio.contacto@gmail.com">Hablemos.</a></h2>
+            <div class="contact-links">
+                <a href="mailto:duoestudio.contacto@gmail.com" class="project-link">duoestudio.contacto@gmail.com</a>
+                <a href="https://wa.me/56966372809" target="_blank" rel="noopener" class="project-link">WhatsApp &nbsp; +56 9 6637 2809</a>
+            </div>
+            <div class="colophon">
+                <span>© 2026 DUO Estudio</span>
+                <a class="nav-link" href="#top">Volver al inicio</a>
+            </div>
+        </div>
+    </footer>
 </div>
     <!-- Livewire Scripts -->
 

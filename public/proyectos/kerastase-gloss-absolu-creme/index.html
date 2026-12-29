@@ -1,267 +1,380 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Kérastase · Gloss Absolu — DUO Estudio</title>
-    <meta name="description" content="Sistemas a medida, imagen corporativa, automatizaciones, foto y video. Tu socio creativo y técnico en un solo lugar.">
-    <meta property="og:title" content="DUO Estudio">
-    <meta property="og:description" content="Sistemas, imagen corporativa, automatizaciones, foto y video. Construido con velocidad y precisión.">
-    <meta name="theme-color" content="#0a0a0a">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="preload" as="style" href="/build/assets/app-DNnkWMhm.css" /><link rel="modulepreload" as="script" href="/build/assets/app-BIoeSZfb.js" /><link rel="stylesheet" href="/build/assets/app-DNnkWMhm.css" data-navigate-track="reload" /><script type="module" src="/build/assets/app-BIoeSZfb.js" data-navigate-track="reload"></script>    <style>
-    :root.dark {
-        color-scheme: dark;
-    }
-</style>
-<script>
-    window.Flux = {
-        applyAppearance (appearance) {
-            let applyDark = () => document.documentElement.classList.add('dark')
-            let applyLight = () => document.documentElement.classList.remove('dark')
-
-            if (appearance === 'system') {
-                let media = window.matchMedia('(prefers-color-scheme: dark)')
-
-                window.localStorage.removeItem('flux.appearance')
-
-                media.matches ? applyDark() : applyLight()
-            } else if (appearance === 'dark') {
-                window.localStorage.setItem('flux.appearance', 'dark')
-
-                applyDark()
-            } else if (appearance === 'light') {
-                window.localStorage.setItem('flux.appearance', 'light')
-
-                applyLight()
+    <meta name="description" content="Estudio creativo y digital en Chile. Diseñamos sitios web, desarrollamos sistemas a medida y creamos identidades de marca, fotografía y video.">
+    <meta property="og:title" content="Kérastase · Gloss Absolu — DUO Estudio">
+    <meta property="og:description" content="Diseño, tecnología e imagen desde Chile. Conoce los proyectos de DUO Estudio.">
+    <meta name="theme-color" content="#f6f4ef">
+    <script>
+        // Decide before the first paint so the opening animation starts on frame one.
+        (() => {
+            const root = document.documentElement;
+            const system = matchMedia('(prefers-reduced-motion: reduce)');
+            const url = new URL(location.href);
+            let choice;
+            try { choice = sessionStorage.getItem('duo.motion'); } catch {}
+            if (url.searchParams.get('movimiento') === 'completo') {
+                choice = 'full';
+                url.searchParams.delete('movimiento');
+                history.replaceState(history.state, '', url);
+                try { sessionStorage.setItem('duo.motion', choice); } catch {}
             }
-        }
-    }
-
-    window.Flux.applyAppearance(window.localStorage.getItem('flux.appearance') || 'system')
-</script>
-</head>
+            if (choice) root.dataset.motionChoice = choice;
+            root.dataset.motion = choice || (system.matches ? 'reduced' : 'full');
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/duo.svg">
+    <link rel="preload" as="font" href="/build/assets/barlow-condensed-latin-700-normal-BiX1y-Li.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="/build/assets/instrument-sans-latin-wght-normal-C3if3YWj.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="style" href="/build/assets/app-OE40Whnz.css" /><link rel="modulepreload" as="script" href="/build/assets/app-CMkfFapG.js" /><link rel="stylesheet" href="/build/assets/app-OE40Whnz.css" data-navigate-track="reload" /><script type="module" src="/build/assets/app-CMkfFapG.js" data-navigate-track="reload"></script></head>
 <body>
     <div class="project-page">
-        <header class="project-nav">
-            <a href="" aria-label="Volver al inicio"><img
-    src="/logo-duo-light.png"
-    alt="DUO Estudio"
-    class="duo-logo nav-logo"
-    width="808"
-    height="415"
->
-</a>
-            <a href="#trabajo" class="project-back"><svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
-</svg>
-
-         Volver a proyectos</a>
+        <header class="project-nav container">
+            <div class="brand">
+                <a href="/" aria-label="DUO Estudio, inicio"><span class="nav-wordmark">dúo<span>®</span></span></a>
+                <button type="button" class="motion-toggle" data-motion-toggle role="switch" aria-checked="false" aria-label="Movimiento" hidden>
+    <span class="motion-track" aria-hidden="true"></span>
+    <span>Movimiento</span>
+</button>
+            </div>
+            <a href="/#trabajo" class="project-link">Volver a proyectos</a>
         </header>
 
         <main>
             <section class="project-hero container">
-                <p class="eyebrow">Fotografía · 2026</p>
+                <div class="project-meta">
+                    <p>Fotografía</p>
+                                            <time datetime="2026">2026</time>
+                                                        </div>
                 <h1>Kérastase · Gloss Absolu</h1>
                 <div class="project-summary">
-                    <p>Registro editorial para el lanzamiento de Gloss Absolu, capturando producto, experiencia y detalles de marca.</p>
-                    <div><span>Fotografía</span><span>Cobertura de evento</span><span>Edición</span></div>
+                    <div>
+                                                <p>Registro editorial para el lanzamiento de Gloss Absolu, capturando producto, experiencia y detalles de marca.</p>
+                    </div>
+                    <ul aria-label="Servicios">
+                                                    <li>Fotografía</li>
+                                                    <li>Cobertura de evento</li>
+                                                    <li>Edición</li>
+                                            </ul>
                 </div>
             </section>
 
-            <section class="imported-project-gallery  container" aria-label="Galería completa de Kérastase · Gloss Absolu">
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="0" tabindex="0" role="button" aria-label="Abrir imagen 1 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-3.webp" alt="Kérastase · Gloss Absolu — imagen 1" loading="eager" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="1" tabindex="0" role="button" aria-label="Abrir imagen 2 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-13.webp" alt="Kérastase · Gloss Absolu — imagen 2" loading="eager" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="2" tabindex="0" role="button" aria-label="Abrir imagen 3 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-17.webp" alt="Kérastase · Gloss Absolu — imagen 3" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="3" tabindex="0" role="button" aria-label="Abrir imagen 4 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-19.webp" alt="Kérastase · Gloss Absolu — imagen 4" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="4" tabindex="0" role="button" aria-label="Abrir imagen 5 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-43.webp" alt="Kérastase · Gloss Absolu — imagen 5" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="5" tabindex="0" role="button" aria-label="Abrir imagen 6 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-44.webp" alt="Kérastase · Gloss Absolu — imagen 6" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="6" tabindex="0" role="button" aria-label="Abrir imagen 7 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-49.webp" alt="Kérastase · Gloss Absolu — imagen 7" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="7" tabindex="0" role="button" aria-label="Abrir imagen 8 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-52.webp" alt="Kérastase · Gloss Absolu — imagen 8" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="8" tabindex="0" role="button" aria-label="Abrir imagen 9 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-73.webp" alt="Kérastase · Gloss Absolu — imagen 9" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="9" tabindex="0" role="button" aria-label="Abrir imagen 10 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-75.webp" alt="Kérastase · Gloss Absolu — imagen 10" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="10" tabindex="0" role="button" aria-label="Abrir imagen 11 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-86.webp" alt="Kérastase · Gloss Absolu — imagen 11" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="11" tabindex="0" role="button" aria-label="Abrir imagen 12 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-90.webp" alt="Kérastase · Gloss Absolu — imagen 12" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="12" tabindex="0" role="button" aria-label="Abrir imagen 13 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-152.webp" alt="Kérastase · Gloss Absolu — imagen 13" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="13" tabindex="0" role="button" aria-label="Abrir imagen 14 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-153.webp" alt="Kérastase · Gloss Absolu — imagen 14" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="14" tabindex="0" role="button" aria-label="Abrir imagen 15 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-155.webp" alt="Kérastase · Gloss Absolu — imagen 15" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="15" tabindex="0" role="button" aria-label="Abrir imagen 16 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-166.webp" alt="Kérastase · Gloss Absolu — imagen 16" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="16" tabindex="0" role="button" aria-label="Abrir imagen 17 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-172.webp" alt="Kérastase · Gloss Absolu — imagen 17" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="17" tabindex="0" role="button" aria-label="Abrir imagen 18 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-175.webp" alt="Kérastase · Gloss Absolu — imagen 18" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="18" tabindex="0" role="button" aria-label="Abrir imagen 19 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-177.webp" alt="Kérastase · Gloss Absolu — imagen 19" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="19" tabindex="0" role="button" aria-label="Abrir imagen 20 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-181.webp" alt="Kérastase · Gloss Absolu — imagen 20" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="20" tabindex="0" role="button" aria-label="Abrir imagen 21 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-185.webp" alt="Kérastase · Gloss Absolu — imagen 21" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="21" tabindex="0" role="button" aria-label="Abrir imagen 22 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-187.webp" alt="Kérastase · Gloss Absolu — imagen 22" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="22" tabindex="0" role="button" aria-label="Abrir imagen 23 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-192.webp" alt="Kérastase · Gloss Absolu — imagen 23" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="23" tabindex="0" role="button" aria-label="Abrir imagen 24 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-206.webp" alt="Kérastase · Gloss Absolu — imagen 24" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="24" tabindex="0" role="button" aria-label="Abrir imagen 25 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-233.webp" alt="Kérastase · Gloss Absolu — imagen 25" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="25" tabindex="0" role="button" aria-label="Abrir imagen 26 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-235.webp" alt="Kérastase · Gloss Absolu — imagen 26" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="26" tabindex="0" role="button" aria-label="Abrir imagen 27 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-239.webp" alt="Kérastase · Gloss Absolu — imagen 27" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="27" tabindex="0" role="button" aria-label="Abrir imagen 28 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-242.webp" alt="Kérastase · Gloss Absolu — imagen 28" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="28" tabindex="0" role="button" aria-label="Abrir imagen 29 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-259.webp" alt="Kérastase · Gloss Absolu — imagen 29" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="29" tabindex="0" role="button" aria-label="Abrir imagen 30 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-268.webp" alt="Kérastase · Gloss Absolu — imagen 30" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="30" tabindex="0" role="button" aria-label="Abrir imagen 31 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-306.webp" alt="Kérastase · Gloss Absolu — imagen 31" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="31" tabindex="0" role="button" aria-label="Abrir imagen 32 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-313.webp" alt="Kérastase · Gloss Absolu — imagen 32" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="32" tabindex="0" role="button" aria-label="Abrir imagen 33 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-315.webp" alt="Kérastase · Gloss Absolu — imagen 33" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="33" tabindex="0" role="button" aria-label="Abrir imagen 34 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-323.webp" alt="Kérastase · Gloss Absolu — imagen 34" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="34" tabindex="0" role="button" aria-label="Abrir imagen 35 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-330.webp" alt="Kérastase · Gloss Absolu — imagen 35" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="35" tabindex="0" role="button" aria-label="Abrir imagen 36 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-337.webp" alt="Kérastase · Gloss Absolu — imagen 36" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="36" tabindex="0" role="button" aria-label="Abrir imagen 37 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-349.webp" alt="Kérastase · Gloss Absolu — imagen 37" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="37" tabindex="0" role="button" aria-label="Abrir imagen 38 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-361.webp" alt="Kérastase · Gloss Absolu — imagen 38" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="38" tabindex="0" role="button" aria-label="Abrir imagen 39 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-371.webp" alt="Kérastase · Gloss Absolu — imagen 39" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="39" tabindex="0" role="button" aria-label="Abrir imagen 40 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-378.webp" alt="Kérastase · Gloss Absolu — imagen 40" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="40" tabindex="0" role="button" aria-label="Abrir imagen 41 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-393.webp" alt="Kérastase · Gloss Absolu — imagen 41" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="41" tabindex="0" role="button" aria-label="Abrir imagen 42 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-398.webp" alt="Kérastase · Gloss Absolu — imagen 42" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="42" tabindex="0" role="button" aria-label="Abrir imagen 43 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-401.webp" alt="Kérastase · Gloss Absolu — imagen 43" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="43" tabindex="0" role="button" aria-label="Abrir imagen 44 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-406.webp" alt="Kérastase · Gloss Absolu — imagen 44" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="44" tabindex="0" role="button" aria-label="Abrir imagen 45 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-413.webp" alt="Kérastase · Gloss Absolu — imagen 45" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="45" tabindex="0" role="button" aria-label="Abrir imagen 46 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-415.webp" alt="Kérastase · Gloss Absolu — imagen 46" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="46" tabindex="0" role="button" aria-label="Abrir imagen 47 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-422.webp" alt="Kérastase · Gloss Absolu — imagen 47" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="47" tabindex="0" role="button" aria-label="Abrir imagen 48 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-427.webp" alt="Kérastase · Gloss Absolu — imagen 48" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="48" tabindex="0" role="button" aria-label="Abrir imagen 49 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-433.webp" alt="Kérastase · Gloss Absolu — imagen 49" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="49" tabindex="0" role="button" aria-label="Abrir imagen 50 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-437.webp" alt="Kérastase · Gloss Absolu — imagen 50" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="50" tabindex="0" role="button" aria-label="Abrir imagen 51 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-458.webp" alt="Kérastase · Gloss Absolu — imagen 51" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="51" tabindex="0" role="button" aria-label="Abrir imagen 52 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-471.webp" alt="Kérastase · Gloss Absolu — imagen 52" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="52" tabindex="0" role="button" aria-label="Abrir imagen 53 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-474.webp" alt="Kérastase · Gloss Absolu — imagen 53" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="53" tabindex="0" role="button" aria-label="Abrir imagen 54 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-482.webp" alt="Kérastase · Gloss Absolu — imagen 54" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="54" tabindex="0" role="button" aria-label="Abrir imagen 55 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-493.webp" alt="Kérastase · Gloss Absolu — imagen 55" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="55" tabindex="0" role="button" aria-label="Abrir imagen 56 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-495.webp" alt="Kérastase · Gloss Absolu — imagen 56" loading="lazy" decoding="async">
-                                            </figure>
-                                                        <figure class="is-image"  data-gallery-item data-gallery-index="56" tabindex="0" role="button" aria-label="Abrir imagen 57 de Kérastase · Gloss Absolu" >
-                                                    <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-497.webp" alt="Kérastase · Gloss Absolu — imagen 57" loading="lazy" decoding="async">
-                                            </figure>
-                            </section>
+            <section class="imported-project-gallery container is-photography" aria-label="Galería de Kérastase · Gloss Absolu">
+                                                                                                        <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-3.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 1" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-3.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 1"
+                                 loading="eager" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-13.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 2" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-13.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 2"
+                                 loading="eager" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-17.webp" class="project-shot reveal" style="--ratio: 1.503671071953"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 3" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-17.webp" width="2048" height="1362" alt="Kérastase · Gloss Absolu — imagen 3"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-19.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 4" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-19.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 4"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-43.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 5" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-43.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 5"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-44.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 6" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-44.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 6"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-49.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 7" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-49.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 7"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-52.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 8" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-52.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 8"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-73.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 9" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-73.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 9"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-75.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 10" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-75.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 10"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-86.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 11" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-86.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 11"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-90.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 12" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-90.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 12"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-152.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 13" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-152.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 13"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-153.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 14" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-153.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 14"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-155.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 15" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-155.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 15"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-166.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 16" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-166.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 16"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-172.webp" class="project-shot reveal" style="--ratio: 1.503671071953"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 17" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-172.webp" width="2048" height="1362" alt="Kérastase · Gloss Absolu — imagen 17"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-175.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 18" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-175.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 18"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-177.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 19" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-177.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 19"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-181.webp" class="project-shot reveal" style="--ratio: 1.5003663003663"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 20" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-181.webp" width="2048" height="1365" alt="Kérastase · Gloss Absolu — imagen 20"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-185.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 21" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-185.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 21"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-187.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 22" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-187.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 22"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-192.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 23" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-192.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 23"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-206.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 24" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-206.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 24"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-233.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 25" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-233.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 25"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-235.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 26" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-235.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 26"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-239.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 27" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-239.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 27"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-242.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 28" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-242.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 28"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-259.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 29" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-259.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 29"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-268.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 30" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-268.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 30"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-306.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 31" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-306.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 31"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-313.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 32" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-313.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 32"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-315.webp" class="project-shot reveal" style="--ratio: 0.6669921875"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 33" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-315.webp" width="1366" height="2048" alt="Kérastase · Gloss Absolu — imagen 33"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-323.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 34" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-323.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 34"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-330.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 35" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-330.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 35"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-337.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 36" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-337.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 36"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-349.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 37" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-349.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 37"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-361.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 38" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-361.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 38"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-371.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 39" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-371.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 39"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-378.webp" class="project-shot reveal" style="--ratio: 0.66650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 40" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-378.webp" width="1365" height="2048" alt="Kérastase · Gloss Absolu — imagen 40"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-393.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 41" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-393.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 41"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-398.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 42" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-398.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 42"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-401.webp" class="project-shot reveal" style="--ratio: 1.503671071953"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 43" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-401.webp" width="2048" height="1362" alt="Kérastase · Gloss Absolu — imagen 43"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-406.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 44" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-406.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 44"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-413.webp" class="project-shot reveal" style="--ratio: 1.503671071953"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 45" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-413.webp" width="2048" height="1362" alt="Kérastase · Gloss Absolu — imagen 45"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-415.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 46" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-415.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 46"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-422.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 47" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-422.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 47"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-427.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 48" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-427.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 48"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-433.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 49" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-433.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 49"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-437.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 50" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-437.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 50"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-458.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 51" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-458.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 51"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-471.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 52" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-471.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 52"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-474.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 53" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-474.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 53"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-482.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 54" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-482.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 54"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-493.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 55" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-493.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 55"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-495.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 56" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-495.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 56"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-497.webp" class="project-shot reveal" style="--ratio: 0.6650390625"
+                           aria-label="Ampliar Kérastase · Gloss Absolu — imagen 57" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-497.webp" width="1362" height="2048" alt="Kérastase · Gloss Absolu — imagen 57"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                </section>
 
-            <div class="gallery-lightbox" data-gallery-lightbox hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor de galería">
-                <button type="button" class="gallery-lightbox__close" data-gallery-close aria-label="Cerrar galería">×</button>
-                <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--prev" data-gallery-prev aria-label="Imagen anterior">‹</button>
-                <div class="gallery-lightbox__stage"><img src="" alt=""></div>
-                <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--next" data-gallery-next aria-label="Imagen siguiente">›</button>
-                <span class="gallery-lightbox__counter" data-gallery-counter aria-live="polite"></span>
-            </div>
-
-            <section class="project-next container">
-                <p class="eyebrow">¿Tienes un proyecto en mente?</p>
-                <h2>Construyamos algo que destaque.</h2>
-                <a href="#contacto" class="project-link">Hablemos <svg class="shrink-0 [:where(&amp;)]:size-6" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/>
-</svg>
-
-        </a>
-            </section>
+                            <dialog class="gallery-lightbox" data-gallery-lightbox aria-label="Imágenes de Kérastase · Gloss Absolu">
+                    <div class="gallery-lightbox__bar">
+                        <span aria-hidden="true">Kérastase · Gloss Absolu</span>
+                        <button type="button" data-gallery-close autofocus>Cerrar</button>
+                    </div>
+                    <div class="gallery-lightbox__stage" data-gallery-stage></div>
+                    <div class="gallery-lightbox__bar">
+                                                    <button type="button" data-gallery-prev>Anterior</button>
+                            <span data-gallery-counter aria-live="polite" aria-atomic="true"></span>
+                            <button type="button" data-gallery-next>Siguiente</button>
+                                            </div>
+                </dialog>
+                        <footer class="project-footer container">
+                <a class="project-successor reveal" href="/proyectos/uriage-evento-zapallar">
+                    <span>Siguiente proyecto</span>
+                    <strong>Uriage · Evento Zapallar</strong>
+                </a>
+                <div class="project-inquiry">
+                    <div>
+                        <p>¿Tienes un proyecto en mente?</p>
+                        <h2>Construyamos algo que destaque.</h2>
+                    </div>
+                    <a href="/#contacto" class="project-link">Hablemos</a>
+                </div>
+            </footer>
         </main>
     </div>
     </body>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Open Lab — DUO Estudio</title>
+    <meta name="description" content="Estudio creativo y digital en Chile. Diseñamos sitios web, desarrollamos sistemas a medida y creamos identidades de marca, fotografía y video.">
+    <meta property="og:title" content="Open Lab — DUO Estudio">
+    <meta property="og:description" content="Diseño, tecnología e imagen desde Chile. Conoce los proyectos de DUO Estudio.">
+    <meta name="theme-color" content="#f6f4ef">
+    <script>
+        // Decide before the first paint so the opening animation starts on frame one.
+        (() => {
+            const root = document.documentElement;
+            const system = matchMedia('(prefers-reduced-motion: reduce)');
+            const url = new URL(location.href);
+            let choice;
+            try { choice = sessionStorage.getItem('duo.motion'); } catch {}
+            if (url.searchParams.get('movimiento') === 'completo') {
+                choice = 'full';
+                url.searchParams.delete('movimiento');
+                history.replaceState(history.state, '', url);
+                try { sessionStorage.setItem('duo.motion', choice); } catch {}
+            }
+            if (choice) root.dataset.motionChoice = choice;
+            root.dataset.motion = choice || (system.matches ? 'reduced' : 'full');
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/duo.svg">
+    <link rel="preload" as="font" href="/build/assets/barlow-condensed-latin-700-normal-BiX1y-Li.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="/build/assets/instrument-sans-latin-wght-normal-C3if3YWj.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="style" href="/build/assets/app-OE40Whnz.css" /><link rel="modulepreload" as="script" href="/build/assets/app-CMkfFapG.js" /><link rel="stylesheet" href="/build/assets/app-OE40Whnz.css" data-navigate-track="reload" /><script type="module" src="/build/assets/app-CMkfFapG.js" data-navigate-track="reload"></script></head>
+<body>
+    <div class="project-page">
+        <header class="project-nav container">
+            <div class="brand">
+                <a href="/" aria-label="DUO Estudio, inicio"><span class="nav-wordmark">dúo<span>®</span></span></a>
+                <button type="button" class="motion-toggle" data-motion-toggle role="switch" aria-checked="false" aria-label="Movimiento" hidden>
+    <span class="motion-track" aria-hidden="true"></span>
+    <span>Movimiento</span>
+</button>
+            </div>
+            <a href="/#trabajo" class="project-link">Volver a proyectos</a>
+        </header>
+
+        <main>
+            <section class="project-hero container">
+                <div class="project-meta">
+                    <p>Desarrollo web</p>
+                                                        </div>
+                <h1>Open Lab</h1>
+                <div class="project-summary">
+                    <div>
+                                                <p>El laboratorio de fabricación digital de la Universidad de los Andes abre sus puertas a la comunidad. En su sitio se pueden explorar prototipos, conocer las tecnologías del taller y proponer un proyecto al equipo.</p>
+                    </div>
+                    <ul aria-label="Servicios">
+                                                    <li>Diseño web</li>
+                                                    <li>Catálogo de proyectos</li>
+                                                    <li>Solicitud de proyectos</li>
+                                            </ul>
+                </div>
+            </section>
+
+            <section class="imported-project-gallery container is-web" aria-label="Galería de Open Lab">
+                                                                                                        <a href="/projects/portfolio/galleries/open-lab/01-inicio.webp" class="project-shot reveal" style="--ratio: 1.5"
+                           aria-label="Ampliar Inicio de Open Lab con una impresora 3D en funcionamiento" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/open-lab/01-inicio.webp" width="1440" height="960" alt="Inicio de Open Lab con una impresora 3D en funcionamiento"
+                                 loading="eager" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/open-lab/02-movil.webp" class="project-shot reveal" style="--ratio: 0.46208530805687"
+                           aria-label="Ampliar Portada de Open Lab en un teléfono" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/open-lab/02-movil.webp" width="1170" height="2532" alt="Portada de Open Lab en un teléfono"
+                                 loading="eager" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/open-lab/03-destacados.webp" class="project-shot reveal" style="--ratio: 1.5"
+                           aria-label="Ampliar Selección de prototipos y proyectos de fabricación digital" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/open-lab/03-destacados.webp" width="1440" height="960" alt="Selección de prototipos y proyectos de fabricación digital"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/open-lab/04-actualidad.webp" class="project-shot reveal" style="--ratio: 1.5"
+                           aria-label="Ampliar Artículos de investigación del laboratorio" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/open-lab/04-actualidad.webp" width="1440" height="960" alt="Artículos de investigación del laboratorio"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                                                                                            <a href="/projects/portfolio/galleries/open-lab/05-iniciar.webp" class="project-shot reveal" style="--ratio: 1.5"
+                           aria-label="Ampliar Formulario para proponer un proyecto al laboratorio" aria-haspopup="dialog" data-gallery-item>
+                            <img src="/projects/portfolio/galleries/open-lab/05-iniciar.webp" width="1440" height="960" alt="Formulario para proponer un proyecto al laboratorio"
+                                 loading="lazy" decoding="async">
+                        </a>
+                                                </section>
+
+                            <dialog class="gallery-lightbox" data-gallery-lightbox aria-label="Imágenes de Open Lab">
+                    <div class="gallery-lightbox__bar">
+                        <span aria-hidden="true">Open Lab</span>
+                        <button type="button" data-gallery-close autofocus>Cerrar</button>
+                    </div>
+                    <div class="gallery-lightbox__stage" data-gallery-stage></div>
+                    <div class="gallery-lightbox__bar">
+                                                    <button type="button" data-gallery-prev>Anterior</button>
+                            <span data-gallery-counter aria-live="polite" aria-atomic="true"></span>
+                            <button type="button" data-gallery-next>Siguiente</button>
+                                            </div>
+                </dialog>
+                        <footer class="project-footer container">
+                <a class="project-successor reveal" href="/proyectos/coldtech">
+                    <span>Siguiente proyecto</span>
+                    <strong>Coldtech</strong>
+                </a>
+                <div class="project-inquiry">
+                    <div>
+                        <p>¿Tienes un proyecto en mente?</p>
+                        <h2>Construyamos algo que destaque.</h2>
+                    </div>
+                    <a href="/#contacto" class="project-link">Hablemos</a>
+                </div>
+            </footer>
+        </main>
+    </div>
+    </body>
+</html>
