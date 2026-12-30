@@ -1,7 +1,7 @@
 @php
     $links = ['trabajo' => 'Proyectos', 'servicios' => 'Servicios', 'proceso' => 'Proceso'];
     $projects = config('portfolio.projects');
-    $contactEmail = 'contact@duoestudio.cl';
+    $contactEmail = 'contacto@duoestudio.cl';
     $slides = [
         ['coldtech', 'Coldtech', '/projects/coldtech/01-brand-system.webp'],
         ['kerastase-evento-final-2025', 'Kérastase · Barrio Italia', '/projects/portfolio/galleries/kerastase-evento-final-2025/kerastase-barrio-italia-248.webp'],
