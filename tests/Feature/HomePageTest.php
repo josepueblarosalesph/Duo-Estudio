@@ -8,6 +8,20 @@ use Tests\TestCase;
 
 class HomePageTest extends TestCase
 {
+    public function test_home_slideshow_starts_with_coldtech_and_includes_the_open_lab_video(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $hero = str($html)->after('data-hero>')->before('</section>');
+
+        preg_match_all('/data-slide="([^"]+)"/', $hero, $slides);
+        $this->assertSame(['coldtech', 'kerastase-evento-final-2025', 'open-lab', 'ad50'], $slides[1]);
+        $this->assertStringContainsString('class="hero-photo is-active" data-slide="coldtech"', $hero);
+        $this->assertStringContainsString('<video src="/projects/portfolio/open-lab-impresion.mp4"', $hero);
+        $this->assertStringContainsString('poster="/projects/portfolio/open-lab-impresion.webp"', $hero);
+        $this->assertStringNotContainsString('ad-consulting', $hero);
+        $this->assertStringContainsString('uriage-preview.mp4', $html);
+    }
+
     public function test_open_lab_and_coldtech_lead_the_mixed_portfolio(): void
     {
         $this->get('/')->assertOk()->assertSeeInOrder([

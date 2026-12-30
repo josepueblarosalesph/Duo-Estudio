@@ -1,12 +1,12 @@
 @php
     $links = ['trabajo' => 'Proyectos', 'servicios' => 'Servicios', 'proceso' => 'Proceso'];
     $projects = config('portfolio.projects');
+    $contactEmail = 'contact@duoestudio.cl';
     $slides = [
-        ['open-lab', 'Open Lab', '/projects/portfolio/open-lab-impresion.webp', '/projects/portfolio/open-lab-impresion.mp4'],
         ['coldtech', 'Coldtech', '/projects/coldtech/01-brand-system.webp'],
-        ['ad50', 'AD50', '/projects/portfolio/ad50.webp'],
         ['kerastase-evento-final-2025', 'Kérastase · Barrio Italia', '/projects/portfolio/galleries/kerastase-evento-final-2025/kerastase-barrio-italia-248.webp'],
-        ['ad-consulting', 'AD Consulting', '/projects/portfolio/ad-consulting.webp'],
+        ['open-lab', 'Open Lab', '/projects/portfolio/open-lab-impresion.webp', '/projects/portfolio/open-lab-impresion.mp4'],
+        ['ad50', 'AD50', '/projects/portfolio/ad50.webp'],
     ];
     $covers = [
         'kerastase-gloss-absolu-creme' => 'galleries/kerastase-gloss-absolu-creme/Kerastase-Mayo2026-474.webp',
@@ -62,13 +62,13 @@
                         <div class="hero-frame">
                             @isset($slide[3])
                                 <video src="{{ $slide[3] }}" poster="{{ $slide[2] }}" muted loop playsinline preload="none"></video>
-                            @elseif ($slide[0] === 'coldtech')
-                                <picture>
-                                    <source media="(max-aspect-ratio: 1/1)" srcset="/projects/coldtech/05-applications.webp">
-                                    <img src="{{ $slide[2] }}" alt="" fetchpriority="low">
-                                </picture>
                             @else
-                                <img src="{{ $slide[2] }}" alt="" fetchpriority="low">
+                                <picture>
+                                    @if ($slide[0] === 'coldtech')
+                                        <source media="(max-aspect-ratio: 1/1)" srcset="/projects/coldtech/05-applications.webp">
+                                    @endif
+                                    <img src="{{ $slide[2] }}" alt="" fetchpriority="{{ $loop->first ? 'high' : 'low' }}">
+                                </picture>
                             @endisset
                         </div>
                     </div>
@@ -217,9 +217,9 @@
 
     <footer id="contacto" class="contact" tabindex="-1">
         <div class="container">
-            <h2 class="display-title reveal"><a href="mailto:duoestudio.contacto@gmail.com">Hablemos.</a></h2>
+            <h2 class="display-title reveal"><a href="mailto:{{ $contactEmail }}">Hablemos.</a></h2>
             <div class="contact-links">
-                <a href="mailto:duoestudio.contacto@gmail.com" class="project-link">duoestudio.contacto@gmail.com</a>
+                <a href="mailto:{{ $contactEmail }}" class="project-link">{{ $contactEmail }}</a>
                 <a href="https://wa.me/56966372809" target="_blank" rel="noopener" class="project-link">WhatsApp &nbsp; +56 9 6637 2809</a>
             </div>
             <div class="colophon">

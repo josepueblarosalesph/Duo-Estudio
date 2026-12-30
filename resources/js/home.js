@@ -32,19 +32,24 @@ function initNavigation(header, signal) {
         link, section: document.querySelector(link.hash),
     }));
     let lastY = window.scrollY;
+    let activeLink;
     return () => {
         const y = window.scrollY;
+        const mid = window.innerHeight * .35;
+        const active = sections.find(({ section }) => {
+            const bounds = section.getBoundingClientRect();
+            return bounds.top <= mid && bounds.bottom > mid;
+        })?.link;
+        if (active !== activeLink) {
+            activeLink?.removeAttribute('aria-current');
+            active?.setAttribute('aria-current', 'location');
+            activeLink = active;
+        }
         header.classList.toggle('is-scrolled', y > 210);
         if (Math.abs(y - lastY) > 8 || y < 80) {
             header.classList.toggle('nav-hidden', y > 120 && y > lastY);
             lastY = y;
         }
-        const mid = window.innerHeight * .35;
-        sections.forEach(({ link, section }) => {
-            const bounds = section.getBoundingClientRect();
-            if (bounds.top <= mid && bounds.bottom > mid) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
-        });
     };
 }
 
@@ -68,26 +73,28 @@ function initPreview(video, enabled, reduced, signal) {
 }
 
 function initFilmstrip(hero, reduced, signal) {
+    const strip = hero.querySelector('.hero-photos');
+    const title = hero.querySelector('.hero-copy');
     const photos = [...hero.querySelectorAll('.hero-photo')];
     const media = photos.map(photo => photo.querySelector('img, video'));
     const controls = [...hero.querySelectorAll('.filmstrip-controls button')];
     const caption = hero.querySelector('.frame-info a');
     const number = hero.querySelector('[data-frame-number]');
     const video = hero.querySelector('video');
-    const syncVideo = initPreview(video, () => video.closest('.is-active'), reduced, signal);
+    const syncVideo = initPreview(video, () => video.closest('.hero-photo').classList.contains('is-active'), reduced, signal);
     let current = 0;
     let swipe = null;
     let transition;
     let pointer, frame, lastTime, x = 0, y = 0;
+    let lastScroll = -Infinity;
 
     // Coalesce mouse events and move only the visible image, never its siblings.
     function follow(now) {
         frame = 0;
         const ratio = 1 - Math.exp(-Math.max(0, Math.min(now - lastTime, 50)) / 95);
         lastTime = now;
-        const bounds = hero.getBoundingClientRect();
-        const tx = pointer ? (pointer.clientX / bounds.width - .5) * -1.6 : 0;
-        const ty = pointer ? ((pointer.clientY - bounds.top) / bounds.height - .5) * -2.3 : 0;
+        const tx = pointer?.x ?? 0;
+        const ty = pointer?.y ?? 0;
         x += (tx - x) * ratio;
         y += (ty - y) * ratio;
         media[current].style.translate = x.toFixed(3) + '% ' + y.toFixed(3) + '%';
@@ -154,7 +161,7 @@ function initFilmstrip(hero, reduced, signal) {
         const outgoing = photos[current];
         const selected = controls[index];
         stopMotion();
-        incoming.parentElement.classList.add('has-changed');
+        strip.classList.add('has-changed');
         outgoing.classList.remove('is-active');
         controls[current].setAttribute('aria-pressed', 'false');
         incoming.classList.add('is-active');
@@ -189,13 +196,49 @@ function initFilmstrip(hero, reduced, signal) {
     }, { signal });
 
     hero.addEventListener('pointermove', event => {
-        if (reduced.matches || event.pointerType !== 'mouse') return;
-        pointer = event;
+        if (reduced.matches || event.pointerType !== 'mouse' || performance.now() - lastScroll < 100) return;
+        pointer = {
+            x: (event.clientX / window.innerWidth - .5) * -1.6,
+            y: ((event.clientY + window.scrollY) / hero.clientHeight - .5) * -2.3,
+        };
         schedulePointer();
     }, { signal });
-    hero.addEventListener('pointerleave', () => { pointer = null; schedulePointer(); }, { signal });
+    hero.addEventListener('pointerleave', () => {
+        pointer = null;
+        if (performance.now() - lastScroll >= 100) schedulePointer();
+    }, { signal });
+    window.addEventListener('scroll', () => {
+        lastScroll = performance.now();
+        pointer = null;
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+    }, { signal, passive: true });
     reduced.addEventListener('change', reset, { signal });
     signal.addEventListener('abort', reset, { once: true });
+
+    let offscreen = false, previous, width;
+    return function paintHero(rect) {
+        // Release large surfaces after the hero leaves, ahead of the gallery.
+        const outside = rect.bottom < -80;
+        if (outside !== offscreen) {
+            offscreen = outside;
+            hero.classList.toggle('is-offscreen', outside);
+            if (outside) {
+                strip.classList.add('has-changed');
+                reset();
+            }
+            previous = undefined;
+        }
+        if (offscreen) return;
+        const leaving = reduced.matches ? 0 : clamp(-rect.top / rect.height);
+        if (leaving === previous && width === rect.width) return;
+        previous = leaving;
+        width = rect.width;
+        strip.style.transform = `translate3d(0, ${leaving * 26}%, 0)`;
+        hero.style.setProperty('--inset', (clamp(leaving * 2) * (width < 768 ? 2.3 : 4)) + 'vw');
+        title.style.transform = `translate3d(0, ${-leaving * 22}vh, 0)`;
+        title.style.opacity = 1 - clamp(leaving * 2.2);
+    };
 }
 
 function initArchive(grid, reduced, signal) {
@@ -266,7 +309,7 @@ function initCursor(grid, reduced, signal) {
 }
 
 // Clip and transform only the artwork. The surrounding boxes never change height.
-function scrollArtwork(hero, grid, signal) {
+function scrollArtwork(hero, grid, paintHero, signal) {
     const statement = document.querySelector('.studio-text');
     const words = statement.textContent.trim().split(/\s+/).map(word => {
         const span = document.createElement('span');
@@ -275,7 +318,6 @@ function scrollArtwork(hero, grid, signal) {
     });
     statement.replaceChildren(...words.flatMap((word, i) => i ? [' ', word] : [word]));
     const petals = document.querySelectorAll('.studio-sign ellipse');
-    const title = hero.querySelector('.hero-copy');
     const covers = [...grid.querySelectorAll('.work-visual')];
     const services = [...document.querySelectorAll('.service-card')];
     const prints = document.querySelectorAll('.service-print svg');
@@ -294,7 +336,7 @@ function scrollArtwork(hero, grid, signal) {
         }, { signal });
     });
 
-    let lastSpin;
+    let lastSpin, lastWord;
     return function paint(reduced) {
         const vh = window.innerHeight;
         const heroRect = hero.getBoundingClientRect();
@@ -304,14 +346,14 @@ function scrollArtwork(hero, grid, signal) {
         const serviceRects = services.map(service => service.getBoundingClientRect());
         const frames = covers.map(cover => cover.parentElement.getBoundingClientRect());
 
-        const leaving = reduced ? 0 : clamp(-heroRect.top / heroRect.height);
-        hero.style.setProperty('--pan', (leaving * 26) + '%');
-        hero.style.setProperty('--inset', (clamp(leaving * 2) * (window.innerWidth < 768 ? 2.3 : 4)) + 'vw');
-        title.style.transform = 'translateY(' + (-leaving * 22) + 'vh)';
-        title.style.opacity = 1 - clamp(leaving * 2.2);
+        paintHero(heroRect);
 
         const read = clamp((vh * .92 - textRect.top) / (vh * .46 + textRect.height * .22));
-        words.forEach((word, i) => word.classList.toggle('pending', i >= read * words.length));
+        const count = Math.ceil(read * words.length);
+        if (count !== lastWord) {
+            words.forEach((word, i) => word.classList.toggle('pending', i >= count));
+            lastWord = count;
+        }
         const spin = reduced ? 1 : clamp((vh - textRect.top) / (vh + textRect.height));
         if (spin !== lastSpin) {
             petals.forEach((ellipse, i) => {
@@ -341,10 +383,10 @@ function scrollArtwork(hero, grid, signal) {
 export function initHome(hero, reduced, signal) {
     const grid = document.querySelector('.work-grid');
     const navigation = initNavigation(document.querySelector('.site-header'), signal);
-    initFilmstrip(hero, reduced, signal);
+    const paintHero = initFilmstrip(hero, reduced, signal);
     initArchive(grid, reduced, signal);
     initCursor(grid, reduced, signal);
-    const paint = scrollArtwork(hero, grid, signal);
+    const paint = scrollArtwork(hero, grid, paintHero, signal);
     // Sample the actual scroll position once per frame, without adding a second lag.
     let frame = 0;
     function update() {

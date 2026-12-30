@@ -154,6 +154,11 @@ button, a { touch-action: manipulation; }
 .site-header .nav-wordmark { transition: font-size .55s var(--ease); }
 .site-header:is(.is-scrolled,.menu-open) .contact-link { border-color: var(--fg); }
 .site-header.nav-hidden:not(:has(:focus-visible), .menu-open) { transform: translateY(-105%); }
+/* Apply the compact header size once it has moved out of view. */
+.site-header.nav-hidden:not(:has(:focus-visible), .menu-open) :is(.nav-wrap, .nav-wordmark) {
+    transition-duration: 0s;
+    transition-delay: .55s;
+}
 .contact-link:hover { background: var(--bg); color: var(--fg); }
 .is-scrolled .contact-link:hover { background: var(--fg); color: white; }
 .contact-link:hover span { transform: scale(1.4); }
@@ -170,9 +175,21 @@ button, a { touch-action: manipulation; }
     padding: var(--nav-height) var(--gutter) clamp(2rem, 4.5vh, 4rem);
     color: #fffdf6;
     background: var(--fg);
-    clip-path: inset(0 var(--inset, 0%));
+    overflow: clip;
     touch-action: pan-y pinch-zoom;
 }
+/* Slide the two margins over the image without repainting a full-screen mask. */
+.hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    inset-block: 0;
+    width: 4vw;
+    background: var(--bg);
+}
+.hero::before { left: 0; transform: translate3d(calc(var(--inset, 0vw) - 100%), 0, 0); }
+.hero::after { right: 0; transform: translate3d(calc(100% - var(--inset, 0vw)), 0, 0); }
 .hero-photos, .hero-photo, .hero-photos::after {
     position: absolute;
     inset: 0;
@@ -180,8 +197,9 @@ button, a { touch-action: manipulation; }
 .hero-photos {
     z-index: -1;
     overflow: hidden;
-    transform: translateY(var(--pan, 0%));
 }
+.hero.is-offscreen .hero-photos { display: none; }
+.hero.is-offscreen .explore span::after { animation: none; }
 .hero-photo { overflow: hidden; visibility: hidden; }
 .hero-photo.is-outgoing { visibility: visible; }
 .hero-photo.is-active { z-index: 1; visibility: visible; }
@@ -210,7 +228,6 @@ button, a { touch-action: manipulation; }
                 linear-gradient(180deg, #00294755, transparent 28%, transparent 70%, #001a2e66);
 }
 .hero-photo[data-slide="ad50"] { --position: 63% 52%; --crop: 1.06; --origin: 50% 50%; }
-.hero-photo[data-slide="ad-consulting"] { --position: 42% 40%; --crop: 1.42; --origin: 18% 39%; }
 .hero-photos::after {
     content: "";
     z-index: 2;
@@ -272,7 +289,7 @@ button, a { touch-action: manipulation; }
     animation: scan 2.6s ease-in-out infinite;
 }
 @keyframes scan { from { transform: translateY(-100%); } 80%, to { transform: translateY(100%); } }
-.filmstrip { width: clamp(21rem, 31vw, 39rem); }
+.filmstrip { width: clamp(19rem, 26vw, 33rem); }
 .filmstrip-controls { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .5rem; }
 .filmstrip-controls button {
     padding: 3px;
@@ -288,13 +305,11 @@ button, a { touch-action: manipulation; }
 .frame-info > span { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .frame-info a:hover { text-decoration: underline; text-underline-offset: .2em; }
 
-:root[data-motion="full"] .hero-photos:not(.has-changed) .hero-photo:first-child .hero-frame { animation: settle 1.8s var(--ease); }
 :root[data-motion="full"] .line { animation: type-in 1.3s var(--ease) backwards; }
 :root[data-motion="full"] .line + .line { animation-delay: .17s; }
 :root[data-motion="full"] .ink { animation: circle 1.28s .88s var(--ease) backwards; }
 :root[data-motion="full"] :is(.hero-caption, .hero-foot) { animation: lift 1.18s .33s var(--ease) backwards; }
 @keyframes appear { from { opacity: .1; } to { opacity: 1; } }
-@keyframes settle { from { scale: 1.11; } }
 @keyframes type-in { from { clip-path: inset(0 -15% 103% -1%); translate: 0 .7em; } to { clip-path: inset(-30% -15% -30% -1%); translate: 0; } }
 @keyframes circle { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes lift { from { opacity: 0; transform: translateY(1.5rem); } }
@@ -525,7 +540,6 @@ button, a { touch-action: manipulation; }
     .hero-photo[data-slide="coldtech"] { --crop: 1.1; --position: 33% 50%; --origin: 50% 100%; }
     .hero-photo[data-slide="coldtech"] .hero-frame::after { background: linear-gradient(180deg, #00294755, transparent 24%, transparent 38%, #002947a0 65%, #002947bc 90%); }
     .hero-photo[data-slide="ad50"] { --crop: 1.06; --position: 72% 50%; }
-    .hero-photo[data-slide="ad-consulting"] { --crop: 1.08; --position: 44% 50%; --origin: 50% 40%; }
     .hero-photos::after { background: linear-gradient(180deg, #0009, transparent 23%, #0001 34%, #0008 64%, #000a); }
     .hero-copy { align-self: end; padding-bottom: 6vh; }
     .hero h1 { font-size: 15vw; }
@@ -631,7 +645,7 @@ button, a { touch-action: manipulation; }
 :root[data-motion="reduced"] {
     scroll-behavior: auto;
     .reveal.is-waiting { opacity: .12; }
-    .hero-photos, .line, .hero-caption, .hero-foot, .ink { animation: appear 1s var(--ease) backwards; }
+    .hero-photos:not(.has-changed), .line, .hero-caption, .hero-foot, .ink { animation: appear 1s var(--ease) backwards; }
     .line + .line { animation-delay: .15s; }
     .hero-foot { animation-delay: .24s; }
     .ink { animation-delay: .55s; }
